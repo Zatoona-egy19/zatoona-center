@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الامتحان الشامل — أخلاقيات الأعمال والحوكمة | سنتر زتونة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091d13;
+      --primary: #0d2b1d;
+      --card: #133a27;
+      --card-hover: #184931;
+      --gold: #d4af37;
+      --gold-bright: #f1c40f;
+      --text: #f4f7f5;
+      --muted: #a9c4b5;
+      --border: rgba(212, 175, 55, 0.28);
+      --danger: #e74c3c;
+      --success: #2ecc71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #14402b 0%, var(--bg-dark) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      background: rgba(13, 43, 29, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .title-box h1 { font-size: 1.15rem; color: var(--gold-bright); font-weight: 900; }
+    .title-box span { font-size: 0.8rem; color: var(--muted); }
+    .meta-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .pill.danger { color: #ff8a80; border-color: rgba(231, 76, 60, 0.6); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.18s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #091d13; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: rgba(212, 175, 55, 0.12); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .q-num { color: var(--gold-bright); font-weight: 900; font-size: 1rem; }
+    .q-type {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .q-text { font-size: 1.06rem; line-height: 1.8; font-weight: 700; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: var(--text);
+      text-align: right;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--gold-bright); background: var(--card-hover); }
+    .opt.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.18); }
+    .opt:disabled { cursor: not-allowed; opacity: 0.85; }
+
+    .lock-note { margin-top: 12px; font-size: 0.84rem; color: var(--gold); min-height: 20px; }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .p-btn {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .p-btn.current { border-color: var(--gold-bright); color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright); }
+    .p-btn.locked { background: rgba(212, 175, 55, 0.22); color: #fff; border-color: var(--gold); }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--gold-bright); margin: 8px 0; }
+    .verdict { font-size: 1.12rem; font-weight: 800; color: #58e68d; margin-bottom: 14px; }
+    .summary-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .sum-item {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ok { color: #58e68d; font-weight: 800; }
+    .bad { color: #ff8a80; font-weight: 800; }
+    .skip { color: var(--gold); font-weight: 800; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-box">
+        <h1>⚖️ الامتحان الشامل — أخلاقيات الأعمال والحوكمة</h1>
+        <span id="studentLabel">سنتر زتونة التعليمي</span>
+      </div>
+      <div class="meta-box">
+        <span class="pill" id="timerPill">02:00:00</span>
+        <span class="pill" id="progressPill">المجاب: 0 / 75</span>
+        <a href="index.html" class="btn btn-outline">العودة للمنصة</a>
+      </div>
+    </header>
+
+    <main id="examView">
+      <section class="card">
+        <div class="q-head">
+          <span class="q-num" id="qNum">سؤال 1 من 75</span>
+          <span class="q-type">اختيار من متعدد</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="lock-note" id="lockNote"></div>
+        <div class="nav-row">
+          <button class="btn btn-outline" id="prevBtn" onclick="go(-1)">→ السابق</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="nextBtn" onclick="go(1)">التالي ←</button>
+            <button class="btn btn-gold" onclick="confirmFinish()">إنهاء وتسليم الامتحان</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <strong style="color:var(--gold-bright); font-size:0.95rem;">خريطة التنقل بين الأسئلة (الأسئلة المجابة مقفولة ولا يمكن الرجوع لتعديلها)</strong>
+        <div class="palette" id="palette"></div>
+      </section>
+    </main>
+
+    <section class="card hidden" id="resultView">
+      <h2 style="color:var(--gold-bright);">نتيجة الامتحان الشامل</h2>
+      <div class="score-big" id="scoreText">0 / 75</div>
+      <div class="verdict" id="verdictText"></div>
+      <p id="statsText" style="color:var(--muted); font-size:0.92rem;"></p>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-gold">العودة للمنصة</a>
+        <button class="btn btn-outline" onclick="restartExam()">إعادة المحاولة</button>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // الفصل الأول: أخلاقيات العمل المهني
+      { q: "المفهوم الأدق لأخلاقيات العمل المهني بأنها «الضمير الحي للعمل الاحترافي» يعني:", opts: ["الاكتفاء بأداء الحد الأدنى من الواجبات الوظيفية", "الاعتماد على منظومة الصواب مقابل الخطأ وأثر الفعل على الفرد والشركة والمجتمع", "الالتزام بالقوانين الجنائية فقط", "إرضاء الإدارة العليا بصرف النظر عن الوسيلة"], ans: 1 },
+      { q: "تُعرف الأخلاق الشخصية بأنها:", opts: ["مجموعة القواعد التي تصدرها النقابات المهنية", "كود داخلي ومبادئ تغرس في الفرد منذ طفولته ويستمر تأثيرها طوال حياته", "لوائح تنظيمية داخلية تصدرها الشركة", "قواعد اختيارية تتغير يومياً حسب المصلحة"], ans: 1 },
+      { q: "القول بأن الأخلاق الشخصية وأخلاقيات المهنة مترادفان تماماً هو قول:", opts: ["صحيح مطلقاً في كل المهن", "خاطئ تماماً ولا علاقة بينهما", "خاطئ وصحيح في نفس الوقت لأن المهنية تستمد فعاليتها من الشخصية لكنهما ليستا نفس المعنى", "ينطبق على المهن الطبية فقط"], ans: 2 },
+      { q: "أي من التالي يُعد من أهمية أخلاقيات المهنة داخل المؤسسات؟", opts: ["تحفيز العمل الجماعي وزيادة الروابط وبناء السمعة الطيبة", "تقليل ثقة العملاء في المؤسسة", "تشجيع المنافسة غير المشروعة", "إلغاء اللوائح التنظيمية للشركات"], ans: 0 },
+      { q: "تتميز منظومة «الفرد وضميره الحي» كمصدر لأخلاقيات المهنة بأنها:", opts: ["منظومة نفعية تهدف للربح المادي المباشر", "منظومة غير نفعية يلتزم بها الفرد تلقائياً وتمنحه راحة واستقراراً", "مفروضة قسراً من الحكومة", "لا تؤثر في سلوك الفرد بدون رقابة"], ans: 1 },
+      { q: "وصف الكتاب لوائح النقابات المهنية بأنها تعمل كـ:", opts: ["أداة جباية ضريبية", "درع للحفاظ على شرف المهنة وسيف لإيقاف أي دخيل قد يضر بها", "بديل عن القانون المدني", "دليل للتسويق الإلكتروني"], ans: 1 },
+      { q: "أهم ما يميز «القانون» عن بقية مصادر أخلاقيات المهنة في إلزام الأفراد هو:", opts: ["اعتماده على العرف فقط", "خشية الأفراد من العقوبة القانونية الصارمة حتى لو تجاهلوا الدين والعرف", "مرونته اللحظية في التغيير من مدير الشركة", "أنه غير ملزم للقطاع الخاص"], ans: 1 },
+      { q: "تُعامل مصادر أخلاقيات المهنة الستة (الضمير، العرف، لوائح الشركة، النقابات، الدين، القانون) على أنها:", opts: ["مصادر متعارضة تلغي بعضها البعض", "مصادر ثانوية غير ملزمة", "توليفة متكاملة لا يُتعامل معها بشكل فردي", "بدائل اختيارية يختار الموظف منها ما يناسبه"], ans: 2 },
+      { q: "مسألة الزي الموحد أو اللائق التي قد تختلف أهميتها بين المجتمعات الشرقية والأجنبية توضح دور:", opts: ["اللوائح النقابية", "العرف والقيم السائدة في المجتمع", "القانون الجنائي", "المعايير المحاسبية"], ans: 1 },
+      { q: "قد تختلف اللوائح التنظيمية من شركة لأخرى، لكنها تستند جميعاً على الطابع:", opts: ["الأخلاقي والمجتمعي والقانوني", "التسويقي والربحي فقط", "الرياضي والفني", "السياسي والحزبي"], ans: 0 },
+      { q: "أقصى عقوبة تملكها النقابات المهنية عند مخالفة العضو للوائحها الأخلاقية هي:", opts: ["لفت النظر فقط", "الشطب من النقابة ومنعه من ممارسة المهنة", "الحبس الاحتياطي", "مصادرة أموال الشركة"], ans: 1 },
+      { q: "التزام الموظف بالشفافية الكاملة قولاً وعملاً ومساعدة زملائه في حدود صلاحياته يعبر عن مبدأ:", opts: ["عدم التحيز", "الشفافية", "حماية السرية", "عدم التجاوز"], ans: 1 },
+      { q: "إبعاد العامل لخلافاته الشخصية مع زملائه وعدم استخدام صلاحياته للإضرار بهم يعبر عن مبدأ:", opts: ["تكافؤ الفرص", "عدم التحيز", "رفض الرشاوى", "الامتثال للقوانين"], ans: 1 },
+      { q: "منح المؤسسة فرصاً عادلة لجميع الموظفين في تولي المناصب والرواتب والمهام يمثل مبدأ:", opts: ["عدم التجاوز", "تكافؤ الفرص", "السرية", "التطوير الذاتي"], ans: 1 },
+      { q: "رفض كافة أشكال الدعم المالي أو الهدايا إذا كانت ستؤثر على حرية تنفيذ العمل يمثل مبدأ:", opts: ["رفض الرشاوى وأشكال العطايا المختلفة", "الشفافية", "تكافؤ الفرص", "عدم التحيز"], ans: 0 },
+      { q: "الحفاظ على خصوصية أسرار البيانات التي تقع ضمن صلاحيات الموظف ومنع بيعها يمثل مبدأ:", opts: ["عدم التجاوز", "حماية السرية", "الامتثال للقوانين", "المنافسة المشروعة"], ans: 1 },
+      { q: "من الفئات المهنية التي تعتمد بشدة على ثقة وولاء العملاء المستمر بسبب أخلاقيات المهنة:", opts: ["المبرمجون والمهندسون والمحامون", "سائقو النقل فقط", "الوظائف المؤقتة", "العمالة غير الماهرة"], ans: 0 },
+      { q: "استغلال أحد الأطباء لكشوفات المرضى كدراسات حالة دون إذنهم يُعد عملاً:", opts: ["يطبق الشفافية المطلقة", "يفتقر لأخلاقيات المهنة رغم مهارته الفنية", "مسموحاً به طالما حقق شهرة", "ملزماً بموجب العرف"], ans: 1 },
+
+      // الفصل الثاني: حقوق الملكية الفكرية وبراءة الاختراع والعلامات التجارية
+      { q: "يقصد بالملكية الفكرية:", opts: ["الحقوق المالية فقط للمخترع", "الحقوق الأدبية والمالية للإنسان فيما ينتجه من أفكار أو مبتكرات جديدة قابلة للتطبيق", "ملكية العقارات والأراضي", "حقوق الموظف في الأجر"], ans: 1 },
+      { q: "تتسع حقوق الملكية الفكرية لتشمل ثلاثة أطر رئيسية هي:", opts: ["الصناعية والتجارية والأدبية", "المالية والإدارية والقانونية", "المحلية والإقليمية والدولية", "التقنية والطبية والهندسية"], ans: 0 },
+      { q: "تندرج براءات الاختراع والرسوم والنماذج الصناعية تحت:", opts: ["الحقوق الأدبية", "الحقوق التجارية", "الحقوق الصناعية", "الحقوق الاجتماعية"], ans: 2 },
+      { q: "تندرج العلامات التجارية والأسماء التجارية والسر التجاري تحت:", opts: ["الحقوق الأدبية", "الحقوق التجارية", "الحقوق الصناعية", "الحقوق المدنية"], ans: 1 },
+      { q: "الروايات والأفلام واللوحات الفنية والصور تُعد أمثلة على:", opts: ["الحقوق الصناعية", "الحقوق التجارية", "الحقوق الأدبية", "النماذج الصناعية"], ans: 2 },
+      { q: "الصك أو الشهادة التي تمنحها الهيئة التابعة للدولة لمالك الاختراع لحمايته مدنياً وجنائياً هو:", opts: ["العلامة التجارية", "براءة الاختراع", "الاسم التجاري", "الرسم الصناعي"], ans: 1 },
+      { q: "من شروط الحصول على براءة الاختراع:", opts: ["أن يكون الاختراع جديداً ومنطوياً على خطوة إبداعية وقابلاً للتطبيق الصناعي", "أن يكون فكرة نظرية مجردة", "أن يكون قد سبق نشره للعامة", "أن يكون مقتصراً على المعادلات الرياضية"], ans: 0 },
+      { q: "أي من الحالات التالية لا تُمنح فيها شهادة براءة الاختراع؟", opts: ["الأجهزة الإلكترونية المبتكرة", "الاكتشافات والنظريات العلمية وطرق التشخيص والعلاج والجراحة", "طرق التصنيع الجديدة", "الأحياء الدقيقة"], ans: 1 },
+      { q: "النظام الذي تُمنح فيه براءة الاختراع بمجرد الإيداع ودون تحقيق أو فحص موضوعي سابق هو:", opts: ["نظام الإيداع المطلق أو الأسبقية الشكلية", "نظام الفحص الموضوعي السابق", "النظام المختلط", "نظام الرخصة الإجبارية"], ans: 0 },
+      { q: "دول مثل (فرنسا والجزائر) تطبق في تسجيل براءات الاختراع:", opts: ["نظام الفحص الموضوعي السابق", "نظام الإيداع المطلق", "النظام المختلط", "نظام الفحص المزدوج"], ans: 1 },
+      { q: "النظام الذي يطبق في (إنجلترا والولايات المتحدة وألمانيا وكندا) ويشترط فحصاً وتحقيقاً موضوعياً حقيقياً قبل المنح هو:", opts: ["نظام الإيداع المطلق", "النظام المختلط", "نظام الفحص الموضوعي السابق", "نظام الأولوية الشكلية"], ans: 2 },
+      { q: "تطبق جمهورية مصر العربية في إجراءات تسجيل براءة الاختراع:", opts: ["نظام الإيداع المطلق", "نظام الفحص الموضوعي السابق", "النظام المختلط (الإيداع المقيد)", "نظام الإلغاء الفوري"], ans: 2 },
+      { q: "الحد الأدنى لمدة حماية براءة الاختراع وفقاً لمنظمة التجارة العالمية هو:", opts: ["10 سنوات", "15 سنة", "20 سنة محسوبة من تاريخ التقدم بالطلب", "30 سنة"], ans: 2 },
+      { q: "يعني مبدأ «المعاملة الوطنية» في اتفاقية التريبس:", opts: ["تفضيل الوطنيين على الأجانب", "معاملة الوطنيين والأجانب على قدم المساواة في شئون حماية الملكية الفكرية", "منح براءة واحدة لكل دولة", "إلغاء الرسوم الجمركية"], ans: 1 },
+      { q: "يعني مبدأ «الدولة الأولى بالرعاية» في اتفاقية التريبس:", opts: ["منح الدولة الأكبر امتيازات حصرية", "منح كافة الدول الأعضاء فوراً ودون شرط أي ميزة أو معاملة تفضيلية تمنح لأي دولة أخرى", "حماية المنتجات الزراعية فقط", "توحيد اللغة الرسمية"], ans: 1 },
+      { q: "يعني مبدأ «التعامل بالشفافية» في اتفاقية التريبس:", opts: ["إخفاء الأحكام القضائية", "نشر القوانين والأحكام المتعلقة بالملكية الفكرية وإخطار مجلس التريبس بها", "منع الاعتراض على البراءات", "قصر التسجيل على الشركات الكبرى"], ans: 1 },
+      { q: "العلامة التي يضعها الصانع لتمييز المنتجات التي يصنعها عن مثيلاتها هي:", opts: ["علامة الخدمة", "العلامة التجارية", "العلامة الصناعية", "الاسم التجاري"], ans: 2 },
+      { q: "العلامة المخصصة لتمييز خدمات النقل والسياحة والبريد السريع هي:", opts: ["العلامة الصناعية", "علامة الخدمة", "النموذج الصناعي", "الرسم الصناعي"], ans: 1 },
+      { q: "الفرق الأساسي بين العلامة التجارية والاسم التجاري هو أن:", opts: ["العلامة تميز سلعة أو خدمة وقد تأخذ عدة أشكال، بينما الاسم يميز المحل التجاري ويقتصر على شكل معين", "كلاهما يقتصر على الإنترنت فقط", "الاسم التجاري غير محمي قانونياً", "العلامة التجارية لا تسجل بالوزارة"], ans: 0 },
+      { q: "المدة التي يُمنح فيها صاحب العلامة التجارية حماية قانونية من تاريخ إيداع العلامة هي:", opts: ["5 سنوات", "10 سنوات", "15 سنة", "20 سنة"], ans: 1 },
+      { q: "المعاهدتان اللتان تحكمان نظام التسجيل الدولي للعلامات التجارية الذي تديره الويبو هما:", opts: ["اتفاقية باريس وبيرن", "اتفاق مدريد وبروتوكول مدريد", "اتفاقية جنيف وفيينا", "اتفاقية روما ولاهاي"], ans: 1 },
+
+      // الفصل الثالث: حوكمة الشركات والتنمية المستدامة 2030
+      { q: "تُعرف حوكمة الشركات بأنها:", opts: ["خطة تسويقية لزيادة المبيعات", "النظام الذي يتم من خلاله توجيه أعمال المنظمة على أعلى مستوى لتحقيق أهدافها وفق معايير المسئولية والنزاهة والشفافية", "سياسة تعيين الموظفين فقط", "نظام محاسبي لحساب الضرائب"], ans: 1 },
+      { q: "الأبعاد الأربعة الرئيسية لحوكمة الشركات هي:", opts: ["التخطيط والتنظيم والتوجيه والرقابة", "الشفافية والمساءلة والعدالة والمسئولية", "الجودة والسعر والسرعة والأمان", "الإنتاج والتمويل والتسويق والأفراد"], ans: 1 },
+      { q: "البعد الذي يعني أن يحظى جميع المساهمين بالمساواة بعيداً عن الانحياز والمصالح الخفية هو:", opts: ["المساءلة", "المسئولية", "العدالة", "الشفافية"], ans: 2 },
+      { q: "أي من التالي يُعد من «المحددات الداخلية» لحوكمة الشركات؟", opts: ["القوانين والتشريعات المنظمة للسوق", "توزيع السلطات والمهام بين الجمعية العامة ومجلس الإدارة والمديرين التنفيذيين", "مكاتب المحاماة والاستشارات المالية", "كفاءة الأجهزة الرقابية الحكومية"], ans: 1 },
+      { q: "أي من التالي يُعد من «المحددات الخارجية» لحوكمة الشركات؟", opts: ["قواعد القرار داخل الشركة", "تنظيم المنافسة ومنع الاحتكار وكفاءة القطاع المالي والأجهزة الرقابية", "توزيع الأدوار بين المديرين التنفيذيين", "حماية حقوق الأقلية في النظام الداخلي"], ans: 1 },
+      { q: "من أهداف حوكمة الشركات:", opts: ["تجنب المشاكل المحاسبية والمالية وجذب الاستثمارات والحد من هروب رؤوس الأموال", "زيادة تضارب المصالح", "منع المساءلة أمام الجمعية العامة", "إضعاف الرقابة الداخلية"], ans: 0 },
+      { q: "مبادئ حوكمة الشركات الصادرة عن منظمة التعاون الاقتصادي والتنمية (OECD) المعدلة عام 2004 عددها:", opts: ["3 مبادئ", "4 مبادئ", "6 مبادئ", "10 مبادئ"], ans: 2 },
+      { q: "لا تقتصر الحوكمة الرشيدة على الشركات الكبرى بل تُطبق في أي كيان يتبع نمط:", opts: ["فصل الملكية عن الإدارة", "الإدارة العائلية المغلقة فقط", "النشاط الزراعي فقط", "الاحتكار الكامل"], ans: 0 },
+      { q: "تطبيق معايير الحوكمة الرشيدة في «الشركات العائلية» يساعد على:", opts: ["رفع درجة المهنية والفصل الأوضح بين مجلس الإدارة والمديرين التنفيذيين وتحسين الاستدامة", "زيادة النزاعات بين الأجيال", "منع الحصول على رأس المال", "إخفاء القوائم المالية"], ans: 0 },
+      { q: "في «الشركات المملوكة للدولة»، تركز حوكمة الشركات أساساً على:", opts: ["إلغاء دور الدولة تماماً", "جعل الدولة مالكاً فعالاً وتقليص الفساد والمحسوبية وخلق خطوط مساءلة واضحة", "تخفيض عدد الموظفين فقط", "وقف التقارير المالية"], ans: 1 },
+      { q: "تمثل حوكمة الشركات في «القطاع المصرفي» أداة فعالة لـ:", opts: ["تخفيف المخاطر وتعزيز استقرار البنوك وتقييم مخاطر قرارات الإقراض", "إلغاء الرقابة المصرفية", "زيادة تكاليف رأس المال", "منع تمويل الشركات العائلية"], ans: 0 },
+      { q: "المفهوم المشترك بين جميع تعريفات «التنمية المستدامة» هو:", opts: ["تحقيق أقصى ربح حالي ولو على حساب البيئة", "استجابة التنمية لحاجات الحاضر دون المساومة على قدرة الأجيال المقبلة على الوفاء بحاجاتهم", "إيقاف النشاط الصناعي تماماً", "تقليل الخدمات الصحية في الريف"], ans: 1 },
+      { q: "التعريف الذي يركز على الاستقرار في النمو السكاني ووقف تدفق الأفراد على المدن بتطوير الصحة والتعليم في الريف هو:", opts: ["التعريف البيئي", "التعريف الاجتماعي والإنساني", "التعريف الاقتصادي", "التعريف التقني والإداري"], ans: 1 },
+      { q: "التعريف الذي يعنى بالاستخدام الأمثل للأراضي الزراعية والموارد المائية ومضاعفة المساحة الخضراء هو:", opts: ["التعريف البيئي", "التعريف التقني", "التعريف الاجتماعي", "التعريف السياسي"], ans: 0 },
+      { q: "التعريف الذي ينقل المجتمع إلى عصر الصناعات والتقنيات النظيفة الأقل استهلاكاً للطاقة والملوثات هو:", opts: ["التعريف الاجتماعي", "التعريف التقني والإداري", "التعريف القانوني", "التعريف الاقتصادي"], ans: 1 },
+      { q: "بالنسبة للدول المتقدمة، يعني التعريف الاقتصادي للتنمية المستدامة:", opts: ["زيادة استهلاك الطاقة بأقصى درجة", "إجراء خفض عميق ومتواصل في استهلاك الطاقة والموارد الطبيعية", "إهمال التحولات الحياتية", "تجميد المبادرات البيئية"], ans: 1 },
+      { q: "الأبعاد الثلاثة المتداخلة للتنمية المستدامة هي:", opts: ["الاقتصادية والاجتماعية والبيئية", "السياسية والعسكرية والدبلوماسية", "الصناعية والتجارية والمصرفية", "الفردية والأسرية والنقابية"], ans: 0 },
+      { q: "ترتكز استراتيجية التنمية المستدامة (رؤية مصر 2030) على مفاهيم:", opts: ["النمو الاحتوائي والمستدام والتنمية الإقليمية المتوازنة", "المركزية المطلقة في العاصمة", "الاعتماد على الموارد غير المتجددة فقط", "التوسع غير المخطط"], ans: 0 },
+      { q: "من معطيات حوكمة الشركات التي تعزز التنمية المستدامة ورؤية مصر 2030:", opts: ["تكلفة أقل لرأس المال وتخصيص أفضل للموارد وتقليص مخاطر الأزمات المالية", "زيادة هروب الاستثمارات", "تقليص فرص التمويل الخارجي", "إضعاف علاقات العمل"], ans: 0 },
+
+      // الفصل الرابع: قانون العمل
+      { q: "ينتمي قانون العمل إلى ما يطلق عليه:", opts: ["القانون الجنائي", "القانون الاجتماعي", "القانون الدولي العام", "القانون الإداري البحت"], ans: 1 },
+      { q: "تخضع العلاقة القانونية لقانون العمل متى اشتملت على عنصرين جوهريين هما:", opts: ["السن والجنسية", "رابط التبعية والأجر", "الشهادة الجامعية والخبرة", "العقد الكتابي والشاهدين"], ans: 1 },
+      { q: "المناط في تكييف عقد العمل وتمييزه عن غيره من العقود طبقاً لمحكمة النقض المصرية هو توافر:", opts: ["عنصر الأهلية", "عنصر التبعية", "عنصر الإرادة", "عنصر الشهر العقاري"], ans: 1 },
+      { q: "تتجسد التبعية القانونية في أمرين رئيسيين هما:", opts: ["الأجر والتأمين", "سلطة صاحب العمل في توجيه العامل ورقابته وسلطة توقيع الجزاءات", "ساعات العمل والإجازات", "المكافأة والترقية"], ans: 1 },
+      { q: "استئثار صاحب العمل بمجهود العامل مقابل الأجر الذي يُعد المصدر الوحيد لرزق العامل يُسمى:", opts: ["التبعية الاقتصادية", "التبعية الفنية", "التبعية الإدارية", "التبعية التنظيمية"], ans: 0 },
+      { q: "التبعية التي يشرف فيها صاحب العمل إشرافاً كاملاً على دقائق وجزئيات العمل الفنية هي:", opts: ["التبعية الفنية كأحد تطبيقات التبعية القانونية", "التبعية الاقتصادية", "التبعية الإدارية والتنظيمية", "التبعية المدنية"], ans: 0 },
+      { q: "التبعية التي تقتصر فيها رقابة صاحب العمل على الظروف الخارجية للعمل دون تفصيلاته الفنية هي:", opts: ["التبعية الفنية", "التبعية الإدارية والتنظيمية كأحد تطبيقات التبعية القانونية", "التبعية الاقتصادية المطلقة", "الوكالة التجارية"], ans: 1 },
+      { q: "يُعد الأجر العمود الفقري لقانون العمل، ويشمل:", opts: ["المقابل النقدي الثابت فقط", "كل ما يحصل عليه العامل لقاء عمله ثابتاً أو متغيراً، نقداً أو عيناً", "المكافآت السنوية فقط", "بدل الانتقال فقط"], ans: 1 },
+      { q: "أي من الطوائف التالية تُستثنى من تطبيق أحكام قانون العمل؟", opts: ["عمال القطاع الخاص", "عمال الخدمة المنزلية ومن في حكمهم وأفراد أسرة صاحب العمل الذين يعولهم فعلاً", "موظفو الشركات المساهمة", "العاملون بالمصانع الخاصة"], ans: 1 },
+      { q: "القانون رقم 12 لسنة 2003 يمثل:", opts: ["قانون العاملين المدنيين بالدولة", "قانون العمل في القطاع الخاص", "قانون قطاع الأعمال العام", "قانون الاستثمار"], ans: 1 },
+      { q: "القانون الذي ينظم أوضاع العاملين في قطاع الأعمال العام في مصر (حسب المذكرة) هو:", opts: ["القانون 47 لسنة 1978", "القانون 203 لسنة 1991", "القانون 48 لسنة 1978", "القانون 230 لسنة 1979"], ans: 1 },
+      { q: "من المصادر الوطنية لقانون العمل وتأتي على رأسها (التشريع الأساسي أو الدستور ثم العادي ثم الفرعي):", opts: ["التشريع", "المعاهدات الدولية", "الاتفاقيات الثنائية", "الأعراف العالمية"], ans: 0 },
+      { q: "يُعد دور «العرف» في قانون العمل المصري:", opts: ["المصدر الأول والوحيد", "محدوداً جداً بسبب الدور الكبير للتشريع الفرعي", "ملغياً للتشريع العادي", "أقوى من الدستور"], ans: 1 },
+      { q: "من الأجهزة التي تتكون منها «منظمة العمل العربية»:", opts: ["مجلس الأمن الدولي", "المؤتمر العام ولجنة المتابعة ومكتب العمل العربي", "البنك الدولي", "منظمة التجارة العالمية"], ans: 1 },
+      { q: "الغاية الجوهرية التي تميز قواعد قانون العمل عن غيره من فروع القانون هي:", opts: ["حماية الطرف الأقوى (صاحب العمل)", "حماية الطرف الضعيف وهو العامل", "زيادة الضرائب المباشرة", "تقييد الاستثمارات الأجنبية"], ans: 1 },
+      { q: "ينتمي قانون العمل من حيث طبيعته القانونية إلى فروع:", opts: ["القانون الخاص", "القانون الدولي", "القانون المالي", "القانون الدستوري"], ans: 0 },
+      { q: "قواعد قانون العمل تتمتع بصفة آمرة، وحرصاً على احترامها فقد وفر لها المشرع حماية:", opts: ["مدنية فقط", "جنائية فقط", "مدنية وإدارية وجنائية", "اجتماعية ومعنوية فقط"], ans: 2 }
+    ];
+
+    const TOTAL_SECONDS = 2 * 60 * 60;
+    let current = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let locked = Array(QUESTIONS.length).fill(false);
+    let remaining = TOTAL_SECONDS;
+    let timerId = null;
+
+    const student = localStorage.getItem("zatoona_student");
+    if (student) document.getElementById("studentLabel").textContent = "الطالب: " + student + " — سنتر زتونة";
+
+    function renderQuestion() {
+      const item = QUESTIONS[current];
+      const isLocked = locked[current];
+      document.getElementById("qNum").textContent = `سؤال ${current + 1} من ${QUESTIONS.length}`;
+      document.getElementById("qText").textContent = item.q;
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = item.opts.map((label, idx) => {
+        const selected = answers[current] === idx ? "selected" : "";
+        return `<button class="opt ${selected}" ${isLocked ? "disabled" : ""} onclick="selectAnswer(${idx})">${label}</button>`;
+      }).join("");
+      document.getElementById("lockNote").textContent = isLocked
+        ? "تم تسجيل إجابتك وقفل هذا السؤال ولا يمكن الرجوع لتعديله."
+        : "اختر إجابتك بعناية؛ بمجرد اختيارها سيتم قفل السؤال.";
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").disabled = current === QUESTIONS.length - 1;
+      renderPalette();
+      updateProgress();
+    }
+
+    function selectAnswer(idx) {
+      if (locked[current]) return;
+      answers[current] = idx;
+      locked[current] = true;
+      renderQuestion();
+    }
+
+    function go(delta) {
+      const next = current + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        current = next;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function jumpTo(idx) {
+      current = idx;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPalette() {
+      document.getElementById("palette").innerHTML = QUESTIONS.map((_, i) => {
+        const cls = ["p-btn", i === current ? "current" : "", locked[i] ? "locked" : ""].filter(Boolean).join(" ");
+        return `<button class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function updateProgress() {
+      document.getElementById("progressPill").textContent = `المجاب: ${locked.filter(Boolean).length} / ${QUESTIONS.length}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      updateTimerLabel();
+      timerId = setInterval(() => {
+        remaining--;
+        updateTimerLabel();
+        if (remaining <= 0) { clearInterval(timerId); finishExam(true); }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      const pill = document.getElementById("timerPill");
+      pill.textContent = `${h}:${m}:${s}`;
+      pill.classList.toggle("danger", remaining <= 300);
+    }
+
+    function confirmFinish() {
+      const left = QUESTIONS.length - locked.filter(Boolean).length;
+      const msg = left > 0 ? `لسه فيه ${left} سؤال غير مجاب. متأكد إنك عايز تسلم الامتحان؟` : "متأكد إنك عايز تسلم الامتحان وتظهر النتيجة؟";
+      if (confirm(msg)) finishExam(false);
+    }
+
+    function getVerdict(score) {
+      if (score >= 67) return "ممتاز جداً — مقفل الحوكمة بامتياز يا بطل زتونة!";
+      if (score >= 56) return "جيد جداً — مستوى عالي ومحتاج مراجعة خفيفة.";
+      if (score >= 45) return "جيد — راجع نقاط الملكية الفكرية وقانون العمل.";
+      return "محتاج مراجعة أعمق — ارجع للمذكرة وحل تاني.";
+    }
+
+    function finishExam(autoSubmitted) {
+      clearInterval(timerId);
+      let correct = 0, wrong = 0, skipped = 0;
+      const rows = QUESTIONS.map((item, i) => {
+        const u = answers[i];
+        let s = "";
+        if (u === null) { skipped++; s = `<span class="skip">لم يُجب (الصحيح: ${item.opts[item.ans]})</span>`; }
+        else if (u === item.ans) { correct++; s = `<span class="ok">صحيح (${item.opts[u]})</span>`; }
+        else { wrong++; s = `<span class="bad">خطأ (${item.opts[u]}) — الصحيح: ${item.opts[item.ans]}</span>`; }
+        return `<div class="sum-item"><span><strong>س${i + 1}:</strong> ${item.q}</span>${s}</div>`;
+      }).join("");
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+      document.getElementById("scoreText").textContent = `${correct} / ${QUESTIONS.length}`;
+      document.getElementById("verdictText").textContent = getVerdict(correct);
+      document.getElementById("statsText").textContent = `${autoSubmitted ? "تم التسليم تلقائياً لانتهاء الوقت. " : ""}الصحيحة: ${correct} | الخاطئة: ${wrong} | غير المجابة: ${skipped}`;
+      document.getElementById("summaryList").innerHTML = rows;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartExam() {
+      current = 0; answers = Array(QUESTIONS.length).fill(null); locked = Array(QUESTIONS.length).fill(false); remaining = TOTAL_SECONDS;
+      document.getElementById("resultView").classList.add("hidden"); document.getElementById("examView").classList.remove("hidden");
+      renderQuestion(); startTimer();
+    }
+
+    renderQuestion();
+    startTimer();
+  </script>
+</body>
+</html>
