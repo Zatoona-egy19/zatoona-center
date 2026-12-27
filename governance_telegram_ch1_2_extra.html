@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استكمل أسئلة الفصل الأول والثاني تلجرام — سنتر زتونة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#091d13; --pri:#0d2b1d; --card:#133a27; --gold:#d4af37; --gold2:#f1c40f; --text:#f4f7f5; --muted:#a9c4b5; --border:rgba(212,175,55,.28); }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; }
+    body { background:radial-gradient(circle at top right,#14402b 0%,var(--bg) 62%); color:var(--text); min-height:100vh; padding:16px 14px 48px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .top { background:rgba(13,43,29,.94); border:1px solid var(--border); border-radius:16px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+    .top h1 { font-size:1.08rem; color:var(--gold2); font-weight:900; }
+    .top span { font-size:.82rem; color:var(--muted); }
+    .pill { background:var(--bg); border:1px solid var(--border); color:var(--gold); padding:5px 12px; border-radius:99px; font-weight:800; font-size:.85rem; }
+    .btn { border:none; border-radius:10px; padding:9px 16px; font-weight:800; font-size:.9rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#091d13; }
+    .btn-out { background:transparent; color:var(--gold); border:1px solid var(--border); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:14px; }
+    .q-num { color:var(--gold2); font-weight:900; margin-bottom:10px; }
+    .q-text { font-size:1.05rem; line-height:1.8; font-weight:700; margin-bottom:16px; }
+    .opts { display:flex; flex-direction:column; gap:10px; }
+    .opt { background:var(--pri); border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--text); text-align:right; font-size:.95rem; font-weight:600; cursor:pointer; }
+    .opt.right { border-color:#2ecc71; background:rgba(46,204,113,.2); color:#b9f6ca; }
+    .opt.wrong { border-color:#e74c3c; background:rgba(231,76,60,.2); color:#ff8a80; }
+    .opt:disabled { cursor:not-allowed; }
+    .fb { margin-top:12px; font-weight:800; font-size:.92rem; min-height:22px; }
+    .nav { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; flex-wrap:wrap; }
+    .report { display:flex; flex-direction:column; gap:8px; text-align:right; margin-top:16px; }
+    .rep-row { background:var(--pri); border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:.88rem; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .ok { color:#58e68d; font-weight:800; }
+    .bad { color:#ff8a80; font-weight:800; }
+    .hidden { display:none!important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>🔥 استكمل أسئلة الفصل الأول والثاني تلجرام</h1>
+        <span>بدون وقت • تصحيح فوري • تقرير نهائي</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="pill" id="scorePill">الدرجة: 0 / 0</span>
+        <a href="index.html" class="btn btn-out">العودة للمنصة</a>
+      </div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="q-num" id="qNum">سؤال 1</div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="optsBox"></div>
+      <div class="fb" id="fb"></div>
+      <div class="nav">
+        <button class="btn btn-out" id="nextBtn" onclick="nextQ()" disabled>السؤال التالي ←</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="endCard" style="text-align:center;">
+      <h2 style="color:var(--gold2); margin-bottom:10px;">تقرير استكمال أسئلة الفصل الأول والثاني</h2>
+      <div style="font-size:2rem; font-weight:900; color:#58e68d; margin-bottom:14px;" id="finalScore"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-gold">العودة للمنصة</a>
+        <button class="btn btn-out" onclick="restart()">إعادة المحاولة</button>
+      </div>
+      <div class="report" id="reportBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const Q = [
+      { q: "من مبادئ أخلاقيات المهنة:", opts: ["استغلال المنصب", "المحاباة", "التحيز", "الشفافية"], ans: 3 },
+      { q: "أخلاقيات العمل تتطلب:", opts: ["إجراءً شكلياً", "استثماراً طويل الأجل", "تكلفة غير ضرورية", "عبئاً إدارياً"], ans: 1 },
+      { q: "المنافسة غير المشروعة تنتج عن:", opts: ["الالتزام بالأخلاقيات", "احترام القوانين", "الشفافية", "انتهاك الملكية الفكرية"], ans: 3 },
+      { q: "من صور مخالفة أخلاقيات المهنة:", opts: ["احترام الزملاء", "قبول الرشوة", "الالتزام بالقانون", "الشفافية"], ans: 1 },
+      { q: "يرتبط نمو البيئة الأخلاقية ببيئة العمل بوجود ضوابط وأطر حاكمة لها، ويؤدي إلى:", opts: ["تحفيز بيئة العمل الفردي والحد من الروابط بين الزملاء", "تعزيز نمو شبكة علاقات محجمة للنواحي الربحية", "ميل العملاء لأن يصبحوا عملاء مخلصين عند الوثوق في العامل والمؤسسة", "لا شيء مما سبق"], ans: 2 },
+      { q: "تشير العلامة التجارية إلى:", opts: ["بلد الإنتاج أو مصدر صناعة السلع أو مصدر بيعها", "كل دلالة توضح صورة من صور الحماية الفكرية", "كل إشارة أو دلالة يضعها المالك على ممتلكاته لتمييزها عن غيرها", "جميع الإجابات صحيحة"], ans: 3 },
+      { q: "الإفصاح غير المسؤول عن البيانات يعد:", opts: ["شفافية", "إخلالاً بالسرية", "التزاماً مهنياً", "سلوكاً إيجابياً"], ans: 1 },
+      { q: "لا تتمتع الدول التي لم توقع على اتفاقيات حماية حقوق الملكية الفكرية بالحماية الدولية لحقوقها الفكرية، ومن ثم:", opts: ["تقتصر براءة الاختراع على حدود الدولة التي أصدرت الشهادة فقط", "يحق لأي أجنبي استخدام الاختراع طالما لم يُسجل في دولته", "تكون الحماية المقررة لتلك الحقوق إقليمية", "كل الإجابات صحيحة"], ans: 2 },
+      { q: "تؤدي عملية نشر البراءات والاطلاع على الوثائق المتعلقة بها إلى:", opts: ["تحفيز النشاط الابتكاري والإبداعي", "تلافي ازدواج الجهود والنفقات عند البحث عن حلول للمشكلات التقنية", "نشر الوعي العلمي والتقني", "كل الإجابات صحيحة"], ans: 3 },
+      { q: "يُقصد بالشفافية المطلوبة في التزام الموظف أو المسؤول أن:", opts: ["ألا تحتوي عباراته على أي إيحاءات خفية كانت أو جنسية", "أن يساعد زملاء المهنة أو العملاء في حدود المسموح له", "ألا تحتوي تصريحاته على كلمات متعددة التأويل", "كل الإجابات صحيحة"], ans: 3 },
+      { q: "يُقصد بمبدأ عدم التحيز:", opts: ["تفضيل الأقارب", "تجاهل القوانين", "الحياد في اتخاذ القرار", "التمييز بين العاملين"], ans: 2 },
+      { q: "عندما يلتزم العامل بتعليمات السلامة فهذا مثال على:", opts: ["المسؤولية المهنية", "التردد", "الطموح", "الطاعة العمياء"], ans: 0 },
+      { q: "الدين كمصدر للأخلاقيات يركز على:", opts: ["الربح السريع", "المنافسة غير المشروعة", "القيم والمعايير السلوكية", "المصلحة الفردية فقط"], ans: 2 },
+      { q: "السلوك الأخلاقي في الإدارة يؤدي إلى:", opts: ["استدامة الأداء", "الفوضى", "ضعف الانتماء", "الصراعات"], ans: 0 },
+      { q: "أصحاب المصلحة في الحوكمة يشملون:", opts: ["العملاء فقط", "الإدارة فقط", "جميع الأطراف ذات العلاقة", "المساهمين فقط"], ans: 2 },
+      { q: "أحد المعطيات المميزة للعلامات التجارية:", opts: ["عند تسجيلها تصبح غير متاحة في كل أنحاء العالم", "أنه يلزم عند تسجيلها أن يحدد صاحب العلامة فئة المنتجات التي ستسجل بشأنها", "لا يلزم مسجل العلامة تحديد الفئة", "لا توجد إجابة صحيحة"], ans: 1 },
+      { q: "ألا يتصرف العامل بناءً على تحيز شخصي بداخله، فلا يتخذ قراراً بدافع من الذكورية الضارة بقدرات النساء:", opts: ["لا يُعتبر من قبيل أخلاقيات العمل", "قاعدة يفرضها الواقع المحيط", "يُعتبر من قبيل العرف المهني", "أحد مبادئ أخلاقيات العمل المهني"], ans: 3 },
+      { q: "التميز الأخلاقي في العمل يؤدي إلى:", opts: ["بناء سمعة طيبة للعامل والمؤسسة", "زيادة الصراعات", "تراجع الثقة", "البطء في الأداء"], ans: 0 },
+      { q: "العلامة التجارية تختلف عن الاسم التجاري في أنها:", opts: ["غير قابلة للحماية", "تميز المنتج لا المحل", "إجبارية", "شخصية"], ans: 1 }
+    ];
+
+    let idx = 0, score = 0;
+    const picked = Array(Q.length).fill(null);
+
+    function render() {
+      const item = Q[idx];
+      document.getElementById("qNum").textContent = `سؤال ${idx + 1} من ${Q.length}`;
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("fb").textContent = "";
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("optsBox").innerHTML = item.opts.map((o, i) =>
+        `<button class="opt" onclick="pick(${i})">${o}</button>`
+      ).join("");
+      document.getElementById("scorePill").textContent = `الدرجة: ${score} / ${idx}`;
+    }
+
+    function pick(i) {
+      const item = Q[idx];
+      picked[idx] = i;
+      const btns = document.querySelectorAll(".opt");
+      btns.forEach((b, k) => {
+        b.disabled = true;
+        if (k === item.ans) b.classList.add("right");
+        if (k === i && i !== item.ans) b.classList.add("wrong");
+      });
+      if (i === item.ans) {
+        score++;
+        document.getElementById("fb").textContent = "إجابة صحيحة! عاش يا بطل.";
+        document.getElementById("fb").style.color = "#58e68d";
+      } else {
+        document.getElementById("fb").textContent = "إجابة خاطئة — الصح هو: " + item.opts[item.ans];
+        document.getElementById("fb").style.color = "#ff8a80";
+      }
+      document.getElementById("scorePill").textContent = `الدرجة: ${score} / ${idx + 1}`;
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQ() {
+      idx++;
+      if (idx >= Q.length) {
+        document.getElementById("quizCard").classList.add("hidden");
+        document.getElementById("endCard").classList.remove("hidden");
+        document.getElementById("finalScore").textContent = `${score} / ${Q.length}`;
+        document.getElementById("reportBox").innerHTML = Q.map((item, i) => {
+          const u = picked[i];
+          const ok = u === item.ans;
+          return `<div class="rep-row"><span><strong>س${i + 1}:</strong> ${item.q}</span><span class="${ok ? 'ok' : 'bad'}">${ok ? 'صحيح' : 'خطأ — الصحيح: ' + item.opts[item.ans]}</span></div>`;
+        }).join("");
+      } else {
+        render();
+      }
+    }
+
+    function restart() {
+      idx = 0; score = 0; picked.fill(null);
+      document.getElementById("endCard").classList.add("hidden");
+      document.getElementById("quizCard").classList.remove("hidden");
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
