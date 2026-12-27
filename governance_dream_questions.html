@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أسئلة مذكرة دريم — أخلاقيات الأعمال والحوكمة | سنتر زتونة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#091d13; --pri:#0d2b1d; --card:#133a27; --gold:#d4af37; --gold2:#f1c40f; --text:#f4f7f5; --muted:#a9c4b5; --border:rgba(212,175,55,.28); }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; }
+    body { background:radial-gradient(circle at top right,#14402b 0%,var(--bg) 62%); color:var(--text); min-height:100vh; padding:16px 14px 48px; }
+    .wrap { max-width:900px; margin:0 auto; }
+    .top { background:rgba(13,43,29,.94); border:1px solid var(--border); border-radius:16px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+    .top h1 { font-size:1.1rem; color:var(--gold2); font-weight:900; }
+    .top span { font-size:.82rem; color:var(--muted); }
+    .pill { background:var(--bg); border:1px solid var(--border); color:var(--gold); padding:5px 12px; border-radius:99px; font-weight:800; font-size:.85rem; }
+    .btn { border:none; border-radius:10px; padding:9px 16px; font-weight:800; font-size:.9rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#091d13; }
+    .btn-out { background:transparent; color:var(--gold); border:1px solid var(--border); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:14px; }
+    .q-num { color:var(--gold2); font-weight:900; margin-bottom:10px; }
+    .q-text { font-size:1.05rem; line-height:1.8; font-weight:700; margin-bottom:16px; }
+    .opts { display:flex; flex-direction:column; gap:10px; }
+    .opt { background:var(--pri); border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--text); text-align:right; font-size:.95rem; font-weight:600; cursor:pointer; }
+    .opt.right { border-color:#2ecc71; background:rgba(46,204,113,.2); color:#b9f6ca; }
+    .opt.wrong { border-color:#e74c3c; background:rgba(231,76,60,.2); color:#ff8a80; }
+    .opt:disabled { cursor:not-allowed; }
+    .fb { margin-top:12px; font-weight:800; font-size:.92rem; min-height:22px; }
+    .nav { display:flex; justify-content:space-between; gap:10px; margin-top:16px; flex-wrap:wrap; }
+    .hidden { display:none!important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>🔥 أسئلة مذكرة دريم — الحوكمة</h1>
+        <span>بدون وقت • تصحيح فوري • أسئلة السناتر المنافسة</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="pill" id="scorePill">الدرجة: 0 / 0</span>
+        <a href="index.html" class="btn btn-out">العودة للمنصة</a>
+      </div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="q-num" id="qNum">سؤال 1</div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="optsBox"></div>
+      <div class="fb" id="fb"></div>
+      <div class="nav">
+        <button class="btn btn-out" id="nextBtn" onclick="nextQ()" disabled>السؤال التالي ←</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="endCard" style="text-align:center;">
+      <h2 style="color:var(--gold2); margin-bottom:10px;">أحسنت! خلصت كل أسئلة مذكرة دريم</h2>
+      <div style="font-size:2rem; font-weight:900; color:#58e68d; margin-bottom:14px;" id="finalScore"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-gold">العودة للمنصة</a>
+        <button class="btn btn-out" onclick="restart()">إعادة الأسئلة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const Q = [
+      { q: "أي العبارات الآتية تمثل بدقة مفهوم الأخلاق الشخصية:", opts: ["تشريعات تقرها النقابات وتسحب بموجبها تراخيص الممارسة", "نصوص قانونية تصدرها الدولة لفرض عقوبات", "مبادئ تنظم حقوق وواجبات أعضاء المهنة الواحدة", "كود داخلي يغرس منذ الطفولة ويستمر تأثيره طوال الحياة"], ans: 3 },
+      { q: "تتميز المنظومة الأخلاقية الفردية (الضمير الحي) بأنها منظومة:", opts: ["متغيرة يومياً حسب الضغوط", "غير نفعية يلتزم بها الفرد تلقائياً وتمنحه راحة داخلية", "عديمة التأثير بدون قانون", "نفعية بحتة"], ans: 1 },
+      { q: "وصف لوائح النقابات المهنية بأنها:", opts: ["بوصلة للنجاح", "درع للحفاظ على شرف المهنة وسيف لإيقاف أي دخيل قد يضر بها", "منبر إعلامي", "قيد على الحريات"], ans: 1 },
+      { q: "كيف تنظر إلى العلاقة بين مصادر أخلاقيات المهنة الستة؟", opts: ["مصادر ترتيبية تلغي اللاحقة السابقة", "مصادر متعارضة", "مصادر لا يُتعامل معها بشكل فردي بل هي توليفة من المعايير الملزمة المتكاملة", "مصادر ثانوية"], ans: 2 },
+      { q: "ما الذي يمنح القانون ميزة تفوق على بقية مصادر الأخلاق في إلزام الأفراد؟", opts: ["قدرته على منح مميزات لرجال الأعمال", "خشية الأفراد من العقوبة القانونية الصارمة حتى لو تجاهلوا الدين والعرف والضمير", "مرونته اللحظية", "كونه من الطفولة"], ans: 1 },
+      { q: "القول بأن الأخلاق الشخصية وأخلاقيات المهنة مترادفان لنفس المعنى:", opts: ["خاطئ بالمطلق", "صحيح تماماً", "خاطئ وصحيح في نفس الوقت حيث تستمد المهنية فعاليتها من الشخصية لكنهما ليستا بالمعنى ذاته", "لم يفصل فيه"], ans: 2 },
+      { q: "تعرف أخلاقيات العمل المهني بأنها:", opts: ["الضمير الحي للعمل الاحترافي الذي لا يقتصر على الحد الأدنى", "لوائح جزائية فقط", "تقاليد لا تتغير", "القوانين المدنية فقط"], ans: 0 },
+      { q: "تُعرف الأخلاق الشخصية بأنها مجموعة النقاط التي اتفق عليها أعضاء المهنة الواحدة:", opts: ["صح", "خطأ"], ans: 1 },
+      { q: "تعمل أخلاقيات المهنة على تشجيع العمل الفردي:", opts: ["صح", "خطأ"], ans: 1 },
+      { q: "يعمل ضمير الفرد الحي كبوصلة أخلاقية للفرد للقيام بالصواب والبعد عن الخطأ:", opts: ["صح", "خطأ"], ans: 0 },
+      { q: "يتم التعامل مع مصادر أخلاقيات المهنة بشكل فردي:", opts: ["صح", "خطأ"], ans: 1 },
+      { q: "يمثل نظام ....... النظام القانوني الذي يمكن من خلاله تسجيل براءة الاختراع في جمهورية مصر العربية:", opts: ["نظام الأسبقية الشكلية", "نظام الإيداع المطلق", "نظام الفحص الموضوعي السابق", "نظام الإيداع المقيد (المختلط)"], ans: 3 },
+      { q: "يفرض مبدأ عدم التفرقة حماية قانونية لمحل الاختراع لمدة ....... محسوبة من تاريخ الحصول على البراءة:", opts: ["25 عاماً", "20 عاماً", "30 عاماً", "10 أعوام"], ans: 1 },
+      { q: "بعد إصدار شهادة تسجيل العلامة التجارية يمنح صاحب العلامة مدة حماية قدرها .... من تاريخ إيداع العلامة:", opts: ["15 سنة", "10 سنوات", "20 سنة", "5 سنوات"], ans: 1 },
+      { q: "يمكن تمييز الاسم التجاري بأنه:", opts: ["النموذج الصناعي", "الرسوم الصناعية", "لقب أو كنية مستخدمة للدلالة على المحل التجاري", "العنوان الإلكتروني"], ans: 2 },
+      { q: "من شروط تسجيل العلامة التجارية:", opts: ["أن تكون مميزة", "أن تكون جديدة", "أن تكون مشروعة", "كل الإجابات صحيحة"], ans: 3 },
+      { q: "تتمثل مبادئ حوكمة الشركات الصادرة من منظمة التعاون الاقتصادي والتنمية (OECD) في:", opts: ["حفظ حقوق جميع المساهمين", "المعاملة المتكافئة لجميع المساهمين", "الإفصاح والشفافية", "كل الإجابات صحيحة"], ans: 3 },
+      { q: "الاستخدام الأمثل للأراضي الزراعية والموارد المائية مما يؤدي لمضاعفة المساحة الخضراء يُعد:", opts: ["التعريف الاجتماعي", "التعريف البيئي للتنمية المستدامة", "التعريف الاقتصادي", "التعريف التقني"], ans: 1 },
+      { q: "طبقاً لما استقرت عليه محكمة النقض المصرية فإن المناط في تكييف عقد العمل وتمييزه عن غيره هو توافر:", opts: ["عنصر الأجر", "عنصر الإرادة", "عنصر الأهلية", "عنصر التبعية"], ans: 3 },
+      { q: "القانون الذي خصصه المشرع للعاملين في قطاع الأعمال العام هو:", opts: ["203 لسنة 1991", "12 لسنة 2003", "47 لسنة 1978", "48 لسنة 1978"], ans: 0 }
+    ];
+
+    let idx = 0, score = 0;
+    function render() {
+      const item = Q[idx];
+      document.getElementById("qNum").textContent = `سؤال ${idx + 1} من ${Q.length}`;
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("fb").textContent = "";
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("optsBox").innerHTML = item.opts.map((o, i) =>
+        `<button class="opt" onclick="pick(${i})">${o}</button>`
+      ).join("");
+      document.getElementById("scorePill").textContent = `الدرجة: ${score} / ${idx}`;
+    }
+    function pick(i) {
+      const item = Q[idx];
+      const btns = document.querySelectorAll(".opt");
+      btns.forEach((b, k) => {
+        b.disabled = true;
+        if (k === item.ans) b.classList.add("right");
+        if (k === i && i !== item.ans) b.classList.add("wrong");
+      });
+      if (i === item.ans) { score++; document.getElementById("fb").textContent = "إجابة صحيحة! عاش يا بطل."; document.getElementById("fb").style.color = "#58e68d"; }
+      else { document.getElementById("fb").textContent = "إجابة خاطئة — الصح هو: " + item.opts[item.ans]; document.getElementById("fb").style.color = "#ff8a80"; }
+      document.getElementById("scorePill").textContent = `الدرجة: ${score} / ${idx + 1}`;
+      document.getElementById("nextBtn").disabled = false;
+    }
+    function nextQ() {
+      idx++;
+      if (idx >= Q.length) {
+        document.getElementById("quizCard").classList.add("hidden");
+        document.getElementById("endCard").classList.remove("hidden");
+        document.getElementById("finalScore").textContent = `${score} / ${Q.length}`;
+      } else render();
+    }
+    function restart() {
+      idx = 0; score = 0;
+      document.getElementById("endCard").classList.add("hidden");
+      document.getElementById("quizCard").classList.remove("hidden");
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
