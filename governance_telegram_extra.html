@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إكمال أسئلة تليجرام — أخلاقيات الأعمال والحوكمة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#091d13; --card:#133a27; --gold:#d4af37; --gold2:#f1c40f; --text:#f4f7f5; --muted:#a9c4b5; --ok:#2ecc71; --bad:#e74c3c; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; }
+    body { background:radial-gradient(circle at top right,#14402b 0%,var(--bg) 60%); color:var(--text); min-height:100vh; padding:18px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#0d2b1d; border:1px solid rgba(212,175,55,.3); border-radius:14px; padding:12px 16px; margin-bottom:18px; flex-wrap:wrap; }
+    .top h1 { font-size:1.1rem; color:var(--gold2); }
+    .btn { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#091d13; border:none; border-radius:10px; padding:8px 14px; font-weight:800; text-decoration:none; cursor:pointer; font-size:.9rem; }
+    .q-card { background:var(--card); border:1px solid rgba(212,175,55,.25); border-radius:14px; padding:16px; margin-bottom:14px; }
+    .q-title { font-weight:800; margin-bottom:10px; line-height:1.6; }
+    .opt { display:block; width:100%; text-align:right; background:#091d13; color:var(--text); border:1px solid rgba(212,175,55,.22); border-radius:10px; padding:9px 12px; margin-bottom:8px; cursor:pointer; font-weight:700; }
+    .opt.ok { border-color:var(--ok); background:rgba(46,204,113,.18); color:#6ef5a3; }
+    .opt.bad { border-color:var(--bad); background:rgba(231,76,60,.18); color:#ff9e94; }
+    .score { background:#0d2b1d; border:1px solid var(--gold); border-radius:14px; padding:16px; text-align:center; font-weight:900; color:var(--gold2); margin-top:18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>⚖️ إكمال أسئلة تليجرام — الحوكمة</h1>
+      <a class="btn" href="index.html">← العودة للمنصة</a>
+    </div>
+    <div id="quiz"></div>
+    <div class="score" id="scoreBox">النتيجة: 0 / 0</div>
+  </div>
+  <script>
+    const QUESTIONS = [
+      { q: "يشترط للحصول على براءة الاختراع:", opts: ["أن يكون الاختراع جديداً", "أن ينطوي على خطوة إبداعية", "أن يكون قابلاً للتطبيق الصناعي", "كل الإجابات صحيحة"], ans: 3 },
+      { q: "كل مما يأتي قابل لأن يكون اختراعاً ما عدا:", opts: ["كل ما يمكن أن يكون قابلاً للتطبيق الصناعي", "الاكتشافات والنظريات العلمية البحتة", "كل ما يسهم في تطور صناعي ملموس", "كل الإجابات خاطئة"], ans: 1 },
+      { q: "التصرف المهني السليم عند الخطأ هو:", opts: ["تجاهله", "الاعتراف به والعمل على تصحيحه", "إخفاء الخطأ", "اتهام الآخرين"], ans: 1 },
+      { q: "تكافؤ الفرص يهدف إلى:", opts: ["زيادة الصراعات", "التمييز الوظيفي", "المحاباة", "العدالة المؤسسية"], ans: 3 },
+      { q: "تعمل أخلاقيات العمل في الاقتصاد الحديث:", opts: ["ضرورة تنموية", "خياراً ثانوياً", "إجراءً شكلياً", "ترفاً إدارياً"], ans: 0 },
+      { q: "تطبيق الحوكمة دون أخلاقيات يؤدي إلى:", opts: ["فعالية كاملة", "شفافية", "استدامة", "قصور في الأداء"], ans: 3 },
+      { q: "الفرق الجوهري بين الأخلاق الشخصية وأخلاقيات المهنة أن:", opts: ["لا فرق بينهما", "الثانية غير ملزمة", "الأولى فردية والثانية تنظيمية", "الأولى قانونية"], ans: 2 },
+      { q: "التميز الأخلاقي في العمل يؤدي إلى:", opts: ["بناء سمعة طيبة للعامل والمؤسسة", "زيادة الصراعات", "تراجع الثقة", "البطء في الأداء"], ans: 0 }
+    ];
+    let answered = 0, correct = 0;
+    const box = document.getElementById("quiz");
+    QUESTIONS.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.innerHTML = `<div class="q-title">${i + 1}. ${item.q}</div>`;
+      item.opts.forEach((o, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.type = "button";
+        btn.textContent = o;
+        btn.onclick = () => {
+          if (card.dataset.done) return;
+          card.dataset.done = "1";
+          answered++;
+          const btns = card.querySelectorAll(".opt");
+          btns.forEach(b => b.disabled = true);
+          if (idx === item.ans) { btn.classList.add("ok"); correct++; }
+          else { btn.classList.add("bad"); btns[item.ans].classList.add("ok"); }
+          document.getElementById("scoreBox").textContent = `النتيجة: ${correct} / ${QUESTIONS.length} (تم حل ${answered})`;
+        };
+        card.appendChild(btn);
+      });
+      box.appendChild(card);
+    });
+    document.getElementById("scoreBox").textContent = `النتيجة: 0 / ${QUESTIONS.length}`;
+  </script>
+</body>
+</html>
