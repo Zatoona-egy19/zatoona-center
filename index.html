@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة سنتر زتونة التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091d13;
+      --primary: #0d2b1d;
+      --card: #133a27;
+      --card-hover: #184931;
+      --gold: #d4af37;
+      --gold-bright: #f1c40f;
+      --text: #f4f7f5;
+      --muted: #a9c4b5;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #14402b 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 18px 16px 40px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(13, 43, 29, 0.92); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 18px; margin-bottom: 22px;
+    }
+    .brand-text h1 { font-size: 1.2rem; font-weight: 900; color: var(--gold-bright); }
+    .user-box { display: flex; align-items: center; gap: 10px; }
+    .user-name { font-size: 0.9rem; color: var(--gold); font-weight: 700; }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700;
+      font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #091d13; }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    #loginScreen {
+      max-width: 440px; margin: 40px auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px 22px; text-align: center;
+    }
+    #loginScreen h2 { color: var(--gold-bright); font-size: 1.4rem; margin-bottom: 6px; }
+    #loginScreen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .form-group { text-align: right; margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: var(--gold); font-weight: 700; }
+    .input-wrap { position: relative; }
+    .form-group input {
+      width: 100%; background: var(--bg-dark); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    .toggle-pass {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      color: var(--gold); cursor: pointer; font-size: 0.82rem; padding: 3px 8px;
+    }
+    .error-msg { color: #ff8a80; font-size: 0.88rem; margin-top: 10px; min-height: 22px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .subject-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+    }
+    .subject-card h3 { font-size: 1.12rem; color: var(--gold-bright); }
+    .subject-card p { font-size: 0.85rem; color: var(--muted); }
+    .hub-header {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .hub-card {
+      background: var(--primary); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .hub-card h4 { color: var(--gold-bright); }
+    .hub-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar hidden" id="topbar">
+      <div class="brand-text">
+        <h1>منصة سنتر زتونة</h1>
+      </div>
+      <div class="user-box">
+        <span class="user-name" id="displayStudentName"></span>
+        <button class="btn btn-outline btn-sm" type="button" onclick="zatoonaLogout()">خروج</button>
+      </div>
+    </header>
+
+    <section id="loginScreen">
+      <h2>سنتر زتونة التعليمي</h2>
+      <p>أدخل اسمك وكود الدخول للوصول إلى الامتحانات والمذكرات</p>
+      <div class="form-group">
+        <label for="studentName">اسم الطالب</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك" />
+      </div>
+      <div class="form-group">
+        <label for="accessCode">كود الدخول</label>
+        <div class="input-wrap">
+          <input type="password" id="accessCode" placeholder="أدخل كود السنتر" />
+          <button type="button" class="toggle-pass" id="togglePassBtn" onclick="zatoonaTogglePass()">إظهار</button>
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%; margin-top:6px;" type="button" onclick="zatoonaLogin()">دخول للمنصة</button>
+      <div class="error-msg" id="loginError"></div>
+    </section>
+
+    <section id="subjectsView" class="hidden">
+      <h2 style="color:var(--gold-bright); margin-bottom:14px;">المواد الدراسية</h2>
+      <div class="grid" id="subjectsGrid"></div>
+    </section>
+
+    <section id="hubView" class="hidden">
+      <div class="hub-header">
+        <h2 id="hubTitle" style="color:var(--gold-bright);"></h2>
+        <button class="btn btn-outline btn-sm" type="button" onclick="zatoonaBackToSubjects()">← العودة للمواد</button>
+      </div>
+      <div class="hub-grid" id="hubGrid"></div>
+    </section>
+
+    <section id="rivalsView" class="hidden">
+      <div class="hub-header">
+        <h2 id="rivalsTitle" style="color:var(--gold-bright);"></h2>
+        <button class="btn btn-outline btn-sm" type="button" onclick="zatoonaBackToHub()">← العودة للمادة</button>
+      </div>
+      <div class="hub-grid" id="rivalsGrid"></div>
+    </section>
+  </div>
+
+  <!-- سكريبت الدخول وإظهار الباسورد مستقل تماماً -->
+  <script>
+    const ZATOONA_ACCESS_CODE = "زتونة معانا";
+    let zatoonaCurrentSubject = null;
+
+    function zatoonaTogglePass() {
+      const inp = document.getElementById("accessCode");
+      const btn = document.getElementById("togglePassBtn");
+      if (!inp || !btn) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "إخفاء";
+      } else {
+        inp.type = "password";
+        btn.textContent = "إظهار";
+      }
+    }
+
+    function zatoonaLogin() {
+      const nameInput = document.getElementById("studentName");
+      const codeInput = document.getElementById("accessCode");
+      const err = document.getElementById("loginError");
+      const name = (nameInput ? nameInput.value : "").trim();
+      const code = (codeInput ? codeInput.value : "").trim();
+
+      if (!name) {
+        err.textContent = "من فضلك اكتب اسمك أولاً.";
+        return;
+      }
+      if (code !== ZATOONA_ACCESS_CODE) {
+        err.textContent = "كود الدخول غير صحيح (الكود: زتونة معانا).";
+        return;
+      }
+      err.textContent = "";
+      try {
+        localStorage.setItem("zatoona_student", name);
+        localStorage.setItem("zatoona_auth", "1");
+      } catch (_) {}
+      zatoonaShowApp(name);
+    }
+
+    function zatoonaLogout() {
+      try { localStorage.removeItem("zatoona_auth"); } catch (_) {}
+      document.getElementById("topbar").classList.add("hidden");
+      document.getElementById("subjectsView").classList.add("hidden");
+      document.getElementById("hubView").classList.add("hidden");
+      document.getElementById("rivalsView").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    function zatoonaShowApp(name) {
+      document.getElementById("displayStudentName").textContent = "أهلاً، " + name;
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("topbar").classList.remove("hidden");
+      document.getElementById("subjectsView").classList.remove("hidden");
+      zatoonaRenderSubjects();
+    }
+  </script>
+
+  <!-- سكريبت المواد والبنوك -->
+  <script>
+    const ZATOONA_SUBJECTS = [
+      { id: "macro", name: "الاقتصاد الكلي", icon: "📊", exam: "macro.html", rivals: [] },
+      {
+        id: "strategic",
+        name: "الإدارة الاستراتيجية",
+        icon: "🎯",
+        exam: "strategic.html",
+        rivals: [{ label: "أسئلة المذكرة (دريم)", file: "strategic_dream_questions.html" }]
+      },
+      { id: "intermediate", name: "محاسبة متوسطة", icon: "📘", exam: null, rivals: [] },
+      { id: "international", name: "محاسبة دولية", icon: "🌍", exam: "international.html", rivals: [] },
+      { id: "ais", name: "نظم معلومات محاسبية (AIS)", icon: "💻", exam: null, rivals: [] },
+      {
+        id: "ethics",
+        name: "أخلاقيات الأعمال والحوكمة",
+        icon: "⚖️",
+        exam: "ethics.html",
+        rivals: [
+          { label: "اسئله الفصل الاول والتاني تلجرام", file: "governance_telegram_ch1_2.html" },
+          { label: "استكمل اسئله الفصل الاول والتاني", file: "governance_telegram_ch1_2_extra.html" },
+          { label: "إكمال أسئلة تليجرام", file: "governance_telegram_extra.html" },
+          { label: "أسئلة المذكرة (دريم)", file: "governance_dream_questions.html" }
+        ]
+      }
+    ];
+
+    function zatoonaRenderSubjects() {
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = ZATOONA_SUBJECTS.map(s => `
+        <div class="subject-card" onclick="zatoonaOpenHub('${s.id}')">
+          <div style="font-size:1.8rem;">${s.icon}</div>
+          <h3>${s.name}</h3>
+          <p>${s.exam ? "الامتحان متاح" : "قريباً"}</p>
+        </div>
+      `).join("");
+    }
+
+    function zatoonaOpenHub(id) {
+      zatoonaCurrentSubject = id;
+      const s = ZATOONA_SUBJECTS.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("subjectsView").classList.add("hidden");
+      document.getElementById("rivalsView").classList.add("hidden");
+      document.getElementById("hubView").classList.remove("hidden");
+      document.getElementById("hubTitle").textContent = `${s.icon} ${s.name}`;
+      document.getElementById("hubGrid").innerHTML = `
+        <div class="hub-card">
+          <h4>📝 الامتحان الشامل</h4>
+          ${s.exam ? `<a href="${s.exam}" class="btn btn-gold">دخول الامتحان</a>` : `<p>قريباً</p>`}
+        </div>
+        <div class="hub-card">
+          <h4>🔥 أسئلة السناتر المنافسة</h4>
+          ${s.rivals.length
+            ? `<button class="btn btn-gold" type="button" onclick="zatoonaOpenRivals('${s.id}')">فتح القائمة (${s.rivals.length})</button>`
+            : `<p>قريباً</p>`}
+        </div>
+      `;
+    }
+
+    function zatoonaOpenRivals(id) {
+      const s = ZATOONA_SUBJECTS.find(x => x.id === id);
+      if (!s || !s.rivals.length) return;
+      document.getElementById("hubView").classList.add("hidden");
+      document.getElementById("rivalsView").classList.remove("hidden");
+      document.getElementById("rivalsTitle").textContent = `🔥 أسئلة السناتر المنافسة — ${s.name}`;
+      document.getElementById("rivalsGrid").innerHTML = s.rivals.map(r => `
+        <div class="hub-card">
+          <h4>${r.label}</h4>
+          <a href="${r.file}" class="btn btn-gold">دخول الأسئلة</a>
+        </div>
+      `).join("");
+    }
+
+    function zatoonaBackToHub() {
+      if (zatoonaCurrentSubject) zatoonaOpenHub(zatoonaCurrentSubject);
+      else zatoonaBackToSubjects();
+    }
+
+    function zatoonaBackToSubjects() {
+      document.getElementById("hubView").classList.add("hidden");
+      document.getElementById("rivalsView").classList.add("hidden");
+      document.getElementById("subjectsView").classList.remove("hidden");
+    }
+
+    document.getElementById("accessCode").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") zatoonaLogin();
+    });
+  </script>
+</body>
+</html>
