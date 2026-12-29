@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كويزات أخلاقيات الأعمال والحوكمة | زتونة</title>
+  <style>
+    :root {
+      --bg-dark: #071b14;
+      --bg-card: #0e2b20;
+      --bg-soft: #143a2c;
+      --gold: #d4af37;
+      --gold-light: #f0d77d;
+      --text: #f5f7f6;
+      --muted: #b7c9c1;
+      --ok: #2ecc71;
+      --bad: #e74c3c;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; font-family: "Cairo", "Tahoma", sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #12382a, var(--bg-dark) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; color: var(--gold-light); }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      padding: 8px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .nav-btn.active { background: var(--gold); color: #071b14; border-color: var(--gold); }
+    .nav-btn.locked { opacity: 0.55; cursor: not-allowed; }
+    .q-box {
+      background: rgba(7, 27, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .q-title { font-size: 1.08rem; line-height: 1.7; margin: 0 0 16px; font-weight: 700; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      text-align: right;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      transition: 0.15s ease;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--gold-light); transform: translateY(-1px); }
+    .opt:disabled { cursor: not-allowed; opacity: 0.85; }
+    .opt.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.2); }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.96rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-gold { background: var(--gold); color: #071b14; }
+    .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--border); }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok { display: block; background: rgba(46, 204, 113, 0.16); border: 1px solid var(--ok); }
+    .feedback.bad { display: block; background: rgba(231, 76, 60, 0.16); border: 1px solid var(--bad); }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: rgba(7, 27, 20, 0.45);
+    }
+    .tag-ok { color: var(--ok); font-weight: 700; }
+    .tag-bad { color: var(--bad); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <h1>زتونة — كويزات أخلاقيات الأعمال والحوكمة</h1>
+        <p>18 سؤالاً • يُقفل السؤال فور تأكيد الإجابة • مراجعة شاملة في النهاية</p>
+      </div>
+      <div class="meta">
+        <div class="pill" id="timer">30:00</div>
+        <a class="btn btn-outline" href="index.html">العودة للمنصة</a>
+      </div>
+    </div>
+
+    <div id="quizView">
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="q-box">
+        <div class="q-title" id="qTitle"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="actions">
+          <button class="btn btn-outline" id="skipBtn" onclick="skipQuestion()">تخطي السؤال</button>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-gold" id="confirmBtn" onclick="confirmAnswer()">تأكيد وقفل السؤال</button>
+            <button class="btn btn-outline" id="finishBtn" onclick="finishExam()">إنهاء الامتحان</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultView" style="display:none;">
+      <h2 style="color:var(--gold-light); margin-top:0;">النتيجة النهائية</h2>
+      <p id="scoreSummary" style="font-size:1.1rem;"></p>
+      <div id="reviewList"></div>
+      <button class="btn btn-gold" onclick="location.reload()">إعادة المحاولة</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. من الآثار المترتبة على تمسك المهني بمبادئه وأخلاقيات العمل:",
+        opts: [
+          "تخليه عن العمل الجماعي ليركز فقط على طموحه المنفرد",
+          "إعفاؤه رسمياً من الامتثال للوائح الداخلية ونظم الشركة",
+          "تعزيز شبكة علاقاته وتحفيز العمل الجماعي ليصبح نموذجاً يحتذى به",
+          "تقليل عدد العملاء لحصر المعاملات في نطاق ضيق جداً"
+        ],
+        ans: 2,
+        note: "الالتزام الأخلاقي يرفع الثقة ويعزز العمل الجماعي والقدوة المهنية."
+      },
+      {
+        q: "2. التدرج الصحيح للجزاءات التأديبية داخل بيئة العمل هو:",
+        opts: [
+          "الحرمان من الترقية فقط دون تطبيق أي جزاء مكتوب",
+          "مصادرة المستحقات المالية السابقة للموظف وطرده",
+          "التشهير بالموظف في وسائل الإعلام ثم رفع دعوى قضائية",
+          "لفت النظر أو التعنيف اللفظي وصولاً إلى الجزاءات الكبيرة أو رفد الموظف"
+        ],
+        ans: 3,
+        note: "تبدأ الجزاءات عادة بالتنبيه ولفت النظر ثم تتصاعد بحسب جسامة المخالفة."
+      },
+      {
+        q: "3. تستند لوائح الشركة التنظيمية في طريقة صياغتها وتطبيقها على:",
+        opts: [
+          "توجيهات النقابة، ورغبات العملاء الـ VIP، والأنظمة التقنية",
+          "الضمير الفردي الخالص بمعزل تام عن قوانين الدولة",
+          "تقييم الأداء السنوي، وساعات العمل، ومعدل دوران العمالة",
+          "الوازع الأخلاقي، والمجتمعي، وكذلك القانوني"
+        ],
+        ans: 3,
+        note: "اللوائح التنظيمية توازن بين الاعتبارات الأخلاقية والاجتماعية والقانونية."
+      },
+      {
+        q: "4. ما الذي يمنح القانون ميزة تفوق على بقية مصادر الأخلاق في إلزام الأفراد؟",
+        opts: [
+          "مرونته وقابليته للتعديل اللحظي من قبل مديري الشركات",
+          "قدرته على منح مميزات استثنائية لرجال الأعمال والشركات",
+          "اعتماده الحصري على النوايا والمشاعر النفسية غير المكتوبة",
+          "خشية الأفراد من العقوبة القانونية الصارمة وتحاشي الوقوع تحت طائلتها حتى لو تجاهلوا الدين والعرف والضمير"
+        ],
+        ans: 3,
+        note: "الردع الجزائي المباشر يمنح القانون قوة إلزام خارجية واضحة."
+      },
+      {
+        q: "5. أي العبارات الآتية تمثل بدقة مفهوم الأخلاق الشخصية؟",
+        opts: [
+          "قواعد تُغرس في الفرد منذ الطفولة وتستمر في التأثير على تعامله مع المجتمع",
+          "تشريعات تقرها النقابات وتسحب بموجبها تراخيص الممارسة",
+          "مبادئ تنظم حقوق وواجبات أعضاء المهنة الواحدة",
+          "نصوص قانونية تصدرها الدولة لفرض عقوبات على المخالفين"
+        ],
+        ans: 0,
+        note: "الأخلاق الشخصية تتشكل مبكراً بالتربية والتنشئة وترافق الفرد."
+      },
+      {
+        q: "6. كيف يؤثر العرف في أخلاقيات المهنة؟",
+        opts: [
+          "يحدد فقط الرواتب والأجور الشهرية للعاملين",
+          "يلغي صلاحيات وسلطات الإدارة العليا إذا تعارضت مع التقاليد",
+          "يجعل من مسألة معينة، كالزي، عنصراً فعالاً قد تُعد مخالفته في بعض المجتمعات الشرقية مخالفة لأخلاقيات المهنة",
+          "يمنح الموظف الحق القانوني في استغلال صلاحياته بحرية"
+        ],
+        ans: 2,
+        note: "الأعراف الاجتماعية تضبط مظاهر السلوك المقبولة داخل بيئة العمل."
+      },
+      {
+        q: "7. القول بأن الأخلاق الشخصية وأخلاقيات المهنة مترادفان لنفس المعنى يُعد:",
+        opts: [
+          "توصيفاً ينطبق فقط على المهن الطبية والقضائية دون غيرها",
+          "حكماً خاطئاً بالمطلق ولا رابط بين المفهومين أبداً (بحسب صيغة السؤال في الملف)",
+          "حكماً صحيحاً تماماً ومطلقاً في كافة البيئات الوظيفية",
+          "افتراضاً لم يفصل فيه المؤلف وتركه مفتوحاً للامتداد"
+        ],
+        ans: 1,
+        note: "الاختيار مطابق لصيغة السؤال في الملف؛ مع الانتباه لتمييز المفاهيم في الشرح النظري."
+      },
+      {
+        q: "8. وصف لوائح النقابات المهنية بتشبيه بلاغي دقيق يعكس وظيفتها المزدوجة بأنها:",
+        opts: [
+          "جسر للتواصل بين الموظف والإدارة، ومظلة لحماية العملاء",
+          "منبر إعلامي ومنظومة عقابية مشددة",
+          "ميزان للعدالة وقيد على الحريات غير المسؤولة",
+          "درع للحفاظ على شرف المهنة، وسيف لإيقاف أي دخيل قد يضر بها"
+        ],
+        ans: 3,
+        note: "تحمي المهنة من الداخل وتمنع التجاوزات أو الممارسات غير المؤهلة."
+      },
+      {
+        q: "9. تتميز المنظومة الأخلاقية الفردية (الضمير الحي) بأنها منظومة:",
+        opts: [
+          "نفعية بحتة قائمة على تحصيل المكاسب المالية والمادية المباشرة",
+          "عديمة التأثير إذا غابت الرقابة القانونية الصارمة",
+          "متغيرة يومياً حسب الضغوط الخارجية المحيطة بالفرد",
+          "غير نفعية يلتزم بها الفرد تلقائياً، ولكنها تمنحه راحة داخلية وشعوراً بانتصار ثباته ضد المغريات"
+        ],
+        ans: 3,
+        note: "الضمير دافع ذاتي يرتبط بالطمأنينة النفسية أكثر من المكسب الفوري."
+      },
+      {
+        q: "10. العلاقة بين مصادر أخلاقيات المهنة الستة (الضمير، العرف، اللوائح، النقابات، الدين، القانون):",
+        opts: [
+          "مصادر افتراضية يمكن استبدالها برغبة صاحب العمل فقط",
+          "مصادر ثانوية يُرجع إليها فقط عند حدوث نزاع قضائي معقد",
+          "مصادر لا يُتعامل معها بشكل فردي، بل هي توليفة من المعايير الملزمة المتكاملة",
+          "مصادر متعارضة يستحيل الجمع بينها في مؤسسة واحدة"
+        ],
+        ans: 2,
+        note: "تعمل هذه المصادر معاً كمنظومة متكاملة."
+      },
+      {
+        q: "11. أي من الممارسات التالية اعتبرها النص سلوكاً لا أخلاقياً مهنياً صريحاً في بيئة العمل؟",
+        opts: [
+          "التزام العامل بالزي الرسمي للمؤسسة احتراماً للعرف",
+          "قيام مدرس بنشر درجات تلاميذه الضعفاء",
+          "تقديم مميزات حصرية لكبار العملاء وفق لوائح المؤسسة",
+          "توجيه عقوبة لفت النظر للموظف المقصر"
+        ],
+        ans: 1,
+        note: "إحراج الطلاب بنشر درجاتهم يخل بالسرية والاعتبارات التربوية والمهنية."
+      },
+      {
+        q: "12. الفئات المهنية الأكثر استفادة من التمسك بأخلاقيات المهنة لحاجتها المستمرة لقائمة عملاء دائمة:",
+        opts: [
+          "العمال الحرفيون وسائقو النقل العام",
+          "الموظفون الحكوميون وأعضاء المجالس النيابية",
+          "المديرون التنفيذيون ومسؤولو الموارد البشرية",
+          "الأطباء والإعلاميون والمدرسون والمحاسبون"
+        ],
+        ans: 3,
+        note: "المهن القائمة على الثقة والسمعة المباشرة تعتمد بشدة على الميثاق الأخلاقي."
+      },
+      {
+        q: "13. العقوبة القصوى المترتبة على مخالفة الكود الأخلاقي للنقابات المهنية:",
+        opts: [
+          "الحبس مع الأشغال الشاقة بحكم المحكمة الجنائية",
+          "دفع تعويض مالي مضاعف للمؤسسة المتضررة",
+          "الشطب من النقابة والحظر من ممارسة المهنة على الفور",
+          "خفض الدرجة الوظيفية للموظف وحرمانه من العلاوات"
+        ],
+        ans: 2,
+        note: "الجزاء النقابي الأقصى هو الشطب ومنع المزاولة."
+      },
+      {
+        q: "14. تُعرّف أخلاقيات العمل المهني من زاوية طبيعة أدائها المؤسسي بأنها:",
+        opts: [
+          "الضمير الحي للعمل الاحترافي الذي لا يقتصر على استيفاء الحد الأدنى من المسؤوليات",
+          "اللوائح الجزائية المكتوبة المطبقة في النقابات العمالية حصراً",
+          "مجموعة التقاليد الموروثة التي لا تتغير بتغير بيئة الأعمال",
+          "الالتزام التام بالقوانين والتشريعات المدنية فقط دون غيرها"
+        ],
+        ans: 0,
+        note: "الأخلاقيات المهنية تتجاوز الحد الأدنى الشكلي نحو الجودة والمسؤولية."
+      },
+      {
+        q: "15. استغلال الكشوف الطبية أو الحالات دون إذن لتحقيق مظهر مهاري يُعد:",
+        opts: [
+          "ممارسة مشروعة إذا كانت تحقق فائدة علمية عامة للطب",
+          "تصرفاً مباحاً شريطة ألا يُذكر اسم المريض الحقيقي",
+          "إجراءً يدخل ضمن اللوائح الاستثنائية لعملاء الـ VIP",
+          "عملاً براقاً يظهر المهارة لكنه يفتقر لأهم عناصر العمل الاحترافي وهي أخلاقيات المهنة"
+        ],
+        ans: 3,
+        note: "المهارة الفنية لا تغني عن الالتزام الأخلاقي والخصوصية."
+      },
+      {
+        q: "16. استغلال الكشوف الطبية للمرضى كدراسات حالة للتشخيص دون إذن:",
+        opts: [
+          "تطبيق مثالي لمفهوم الشفافية بين الطبيب والمجتمع",
+          "ممارسة مشروعة إذا كانت تحقق فائدة علمية عامة للطب",
+          "تصرف مباح شريطة ألا يُذكر اسم المريض الحقيقي",
+          "عمل براق يظهر المهارة لكنه يفتقر لأهم عناصر العمل الاحترافي وهي أخلاقيات المهنة"
+        ],
+        ans: 3,
+        note: "انتهاك الخصوصية الطبية يُعد إخلالاً مهنياً حتى مع وجود غرض بحثي."
+      },
+      {
+        q: "17. ضرب النص مثلاً على التمايز والتعارض الظاهري بين الأخلاق الشخصية وأخلاقيات المهنة بـ:",
+        opts: [
+          "إفشاء الطبيب لسر مريض مصاب بمرض معد",
+          "معاقبة الموظف المخالف بلفت النظر بدلاً من الفصل",
+          "منح مميزات حصرية لعملاء الـ VIP دون غيرهم",
+          "رفض الموظف قبول هدايا الموردين في المناسبات"
+        ],
+        ans: 0,
+        note: "المثال يبرز التوتر بين الاعتبارات العامة/الشخصية والالتزام بالسرية المهنية."
+      },
+      {
+        q: "18. العنصر الحاسم الذي يجعل العمل احترافياً حتى لو أُنجزت المهام بنجاح ونظام دقيق:",
+        opts: [
+          "سرعة إنجاز المهام وزيادة الإنتاجية الكمية",
+          "أخلاقيات العمل المهني والمنظور الأخلاقي لكيفية الأداء",
+          "حجم التفاعل والشهرة عبر منصات التواصل الاجتماعي",
+          "الامتثال الحرفي للحد الأدنى من المتطلبات التعاقدية فقط"
+        ],
+        ans: 1,
+        note: "الاحترافية الحقيقية تدمج الكفاءة الفنية مع السلوك الأخلاقي."
+      }
+    ];
+
+    let current = 0;
+    let selected = null;
+    const answers = Array(questions.length).fill(null);
+    const locked = Array(questions.length).fill(false);
+    let timeLeft = 30 * 60;
+
+    const timerEl = document.getElementById("timer");
+    const interval = setInterval(() => {
+      timeLeft--;
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        finishExam();
+      }
+    }, 1000);
+
+    function renderNav() {
+      const nav = document.getElementById("navGrid");
+      nav.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn" + (idx === current ? " active" : "") + (locked[idx] ? " locked" : "");
+        btn.textContent = idx + 1;
+        btn.disabled = locked[idx] && idx !== current;
+        btn.onclick = () => {
+          if (!locked[idx]) {
+            current = idx;
+            selected = answers[idx];
+            renderQuestion();
+          }
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      renderNav();
+      const item = questions[current];
+      document.getElementById("qTitle").textContent = item.q;
+      const optsEl = document.getElementById("options");
+      optsEl.innerHTML = "";
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt" + (selected === i ? " selected" : "");
+        btn.textContent = opt;
+        btn.disabled = locked[current];
+        btn.onclick = () => {
+          selected = i;
+          renderQuestion();
+        };
+        optsEl.appendChild(btn);
+      });
+
+      document.getElementById("confirmBtn").disabled = locked[current];
+      document.getElementById("skipBtn").disabled = locked[current];
+    }
+
+    function confirmAnswer() {
+      if (selected === null || locked[current]) return;
+      answers[current] = selected;
+      locked[current] = true;
+      const item = questions[current];
+      const fb = document.getElementById("feedback");
+      if (selected === item.ans) {
+        fb.className = "feedback ok";
+        fb.textContent = "إجابة صحيحة — " + item.note;
+      } else {
+        fb.className = "feedback bad";
+        fb.textContent = `إجابة غير صحيحة. الصحيح: ${item.opts[item.ans]} — ${item.note}`;
+      }
+      renderNav();
+      document.getElementById("confirmBtn").disabled = true;
+      document.getElementById("skipBtn").disabled = true;
+
+      setTimeout(() => {
+        const next = findNextUnlocked(current + 1);
+        if (next !== -1) {
+          current = next;
+          selected = answers[current];
+          renderQuestion();
+        }
+      }, 1100);
+    }
+
+    function skipQuestion() {
+      const next = findNextUnlocked(current + 1);
+      if (next !== -1) {
+        current = next;
+        selected = answers[current];
+        renderQuestion();
+      }
+    }
+
+    function findNextUnlocked(start) {
+      for (let i = start; i < questions.length; i++) if (!locked[i]) return i;
+      for (let i = 0; i < start; i++) if (!locked[i]) return i;
+      return -1;
+    }
+
+    function finishExam() {
+      clearInterval(interval);
+      document.getElementById("quizView").style.display = "none";
+      const resView = document.getElementById("resultView");
+      resView.style.display = "block";
+
+      let score = 0;
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+
+      questions.forEach((item, idx) => {
+        const userAns = answers[idx];
+        const isCorrect = userAns === item.ans;
+        if (isCorrect) score++;
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="font-weight:700; margin-bottom:6px;">${item.q}</div>
+          <div class="${isCorrect ? "tag-ok" : "tag-bad"}">
+            ${userAns === null ? "لم يُحل" : (isCorrect ? "صحيح" : "خطأ")}
+          </div>
+          <div style="margin-top:4px; color:#dce8e3;">الإجابة الصحيحة: ${item.opts[item.ans]}</div>
+          <div style="margin-top:4px; color:#b7c9c1; font-size:0.9rem;">${item.note}</div>
+        `;
+        list.appendChild(div);
+      });
+
+      const pct = Math.round((score / questions.length) * 100);
+      document.getElementById("scoreSummary").textContent = `درجتك: ${score} من ${questions.length} (${pct}%)`;
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
