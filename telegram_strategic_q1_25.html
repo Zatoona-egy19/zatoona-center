@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز زتونة | أسئلة تلجرام - الإدارة الاستراتيجية (1–25)</title>
+  <style>
+    :root {
+      --bg-dark: #071913;
+      --bg-card: #0e281f;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.18);
+      --text: #f3f6f4;
+      --muted: #b6c6bf;
+      --ok: #1f8a5b;
+      --bad: #b83b3b;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #123529, var(--bg-dark) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 18px; margin-bottom: 16px;
+    }
+    .brand { font-weight: 800; color: var(--gold); font-size: 1.15rem; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      background: var(--gold-soft); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; margin-bottom: 16px;
+    }
+    .q-title { font-size: 1.12rem; line-height: 1.75; margin: 0 0 18px; font-weight: 700; }
+    .options { display: grid; gap: 10px; }
+    .opt {
+      text-align: right; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.14); color: var(--text);
+      padding: 13px 16px; border-radius: 12px; cursor: pointer; font-size: 1rem;
+      transition: 0.2s;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); }
+    .opt:disabled { cursor: not-allowed; opacity: 0.92; }
+    .opt.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.26); }
+    .opt.correct { border-color: #36d399; background: rgba(31, 138, 91, 0.35); }
+    .opt.wrong { border-color: #f87171; background: rgba(184, 59, 59, 0.35); }
+    .nav { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 14px; }
+    button.btn {
+      background: var(--gold); color: #071913; border: none; border-radius: 12px;
+      padding: 10px 16px; font-weight: 800; cursor: pointer;
+    }
+    button.btn.secondary {
+      background: transparent; color: var(--gold); border: 1px solid var(--border);
+    }
+    .grid-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .num-btn {
+      width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); cursor: pointer; font-weight: 700;
+    }
+    .num-btn.answered { background: var(--gold-soft); border-color: var(--gold); }
+    .review-item {
+      border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 0;
+    }
+    .ref { color: var(--gold); font-size: 0.9rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">مركز زتونة — أسئلة تلجرام (الإدارة الاستراتيجية 1–25)</div>
+      <div class="meta">
+        <span class="pill" id="progress">السؤال 1 / 25</span>
+        <span class="pill" id="timer">الوقت: 40:00</span>
+        <button class="btn secondary" onclick="goBack()">العودة للمنصة</button>
+      </div>
+    </div>
+
+    <div class="card" id="examBox">
+      <p class="q-title" id="qText"></p>
+      <div class="options" id="optsBox"></div>
+      <div class="nav">
+        <button class="btn secondary" onclick="prevQ()">السابق</button>
+        <button class="btn secondary" onclick="nextQ()">التالي</button>
+        <button class="btn" onclick="finishExam()">إنهاء وتصحيح الامتحان</button>
+      </div>
+      <div class="grid-nums" id="numsBox"></div>
+    </div>
+
+    <div class="card" id="resultBox" style="display:none;"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { n: 1, q: "هناك نقاط أساسية لبناء رؤية استراتيجية ........", opts: ["التفاعل البيئي على المدى القريب", "جميع الإجابات صحيحة", "تحديد مجال النشاط الحالي للمنظمة", "الإجماع على غايات ومعايير واحدة"], ans: 2, ref: "أساسيات بناء الرؤية الاستراتيجية" },
+      { n: 2, q: "تُحدد شكل العلاقة بين المنظمة والبيئة من خلال صياغة الأهداف وإستراتيجيات النمو ومحفظة الأعمال.", opts: ["الأهداف الإستراتيجية", "رؤية المنظمة", "جميع الإجابات غير صحيحة", "رسالة المنظمة"], ans: 0, ref: "دور الأهداف الإستراتيجية" },
+      { n: 3, q: "يوجد .......... عمليات للإدارة الإستراتيجية.", opts: ["جميع الإجابات غير صحيحة", "خمس", "ثلاث", "أربع"], ans: 3, ref: "مراحل/عمليات الإدارة الاستراتيجية" },
+      { n: 4, q: "يعتبر الأهداف الرئيسية والفرعية من ........", opts: ["أهمية الأهداف", "خصائص الأهداف", "أنواع الأهداف", "مستويات الأهداف"], ans: 2, ref: "تصنيف الأهداف" },
+      { n: 5, q: "من الخصائص الجيدة للأهداف أن تكون ...........", opts: ["جميع الإجابات صحيحة", "الشمول", "قابلة للقياس", "طويلة الأجل"], ans: 0, ref: "خصائص الأهداف الفعالة (SMART)" },
+      { n: 6, q: "نطلق عليها .......... نظراً لعدم وضوح معالمها الرئيسة وأبعادها الجوهرية.", opts: ["الفترة المنيرة", "الفترة الساطعة", "الفترة الخافتة", "الفترة الزاهية"], ans: 2, ref: "تطور الفكر الاستراتيجي" },
+      { n: 7, q: "يُشارك في صياغتها كل من الإدارتين الوسطى والدنيا.", opts: ["جميع الإجابات غير صحيحة", "الأهداف التكتيكية", "الأهداف الإستراتيجية", "الأهداف التشغيلية"], ans: 1, ref: "مستويات الأهداف في المنظمة" },
+      { n: 8, q: "مرحلة تحليل العوامل البيئية للتعرف على مدى تأثيرها على أنشطة ومهام المنظمات.", opts: ["جميع الإجابات غير صحيحة", "المرحلة الرابعة", "المرحلة الثانية", "المرحلة الثالثة"], ans: 2, ref: "مراحل عملية الإدارة الاستراتيجية" },
+      { n: 9, q: "أهداف تتركز حول النتائج الكلية المطلوب تحقيقها.", opts: ["الأهداف الإستراتيجية", "الأهداف الواقعية", "الأهداف الفرعية", "الأهداف المعلنة"], ans: 0, ref: "أنواع الأهداف" },
+      { n: 10, q: "بعد تحديد رؤية المنظمة تأتي صياغة ..........", opts: ["جميع الإجابات غير صحيحة", "الأهداف الاستراتيجية", "رسالة المنظمة", "الغاية الاستراتيجية"], ans: 2, ref: "التسلسل الهرمي للتوجه الاستراتيجي" },
+      { n: 11, q: "من خصائص الرسالة الفعالة للمنظمة ...........", opts: ["جميع الإجابات صحيحة", "تحقيق التكامل بين مكونات المنظمة", "طويلة المدى", "تتطلع إلى المستقبل"], ans: 0, ref: "خصائص رسالة المنظمة" },
+      { n: 12, q: "......... تشير إلى النتائج النهائية للمنظمة.", opts: ["الغاية", "الرؤية", "الإدارة الإستراتيجية", "الرسالة"], ans: 0, ref: "مفاهيم التوجه الاستراتيجي" },
+      { n: 13, q: "من عناصر رسالة المنظمة ...........", opts: ["جميع الإجابات صحيحة", "الإهتمام بالبقاء والنمو", "الإهتمام بالموظفين", "الإهتمام بالتكنولوجيا"], ans: 0, ref: "مكونات رسالة المنظمة" },
+      { n: 14, q: "أهداف لا تحتاج إلى التدليل على سبب وجودها.", opts: ["جميع الإجابات غير صحيحة", "الأهداف الواقعية", "الأهداف الفرعية", "الأهداف المعلنة"], ans: 3, ref: "أنواع الأهداف" },
+      { n: 15, q: "........... عبارة مختصرة قليلة الفقرات توضح سبب وجود المنظمة.", opts: ["جميع الإجابات غير صحيحة", "الأهداف الاستراتيجية", "رسالة المنظمة", "الغاية الاستراتيجية"], ans: 2, ref: "تعريف رسالة المنظمة" },
+      { n: 16, q: "من أهمية الإدارة الإستراتيجية لمنظمات الأعمال.", opts: ["جميع الإجابات غير صحيحة", "عدم وضوح الرؤية المستقبلية", "التفاعل البيئي على المدى القريب", "تحقيق النتائج الاقتصادية"], ans: 3, ref: "أهمية الإدارة الاستراتيجية" },
+      { n: 17, q: "تكمن أهمية ..... في تحديد طبيعة المسؤوليات بشكل مناسب.", opts: ["الأهداف الاستراتيجية", "الغاية الاستراتيجية", "الرؤية الاستراتيجية", "جميع الإجابات غير صحيحة"], ans: 0, ref: "أهمية الأهداف الاستراتيجية" },
+      { n: 18, q: "تسهم الإدارة الإستراتيجية في استخدام مواردها لاستغلال نقاط القوة.", opts: ["القدرة على إحداث التغيير", "عدم وضوح الرؤية المستقبلية", "تخصيص الموارد والإمكانات", "تحقيق النتائج الاقتصادية"], ans: 2, ref: "تخصيص الموارد في الإدارة الاستراتيجية" },
+      { n: 19, q: "تُحدد إلى أين تتجه المؤسسة؟", opts: ["الأهداف الاستراتيجية", "الغاية الاستراتيجية", "الرؤية الاستراتيجية", "الرسالة الاستراتيجية"], ans: 2, ref: "تعريف الرؤية الاستراتيجية" },
+      { n: 20, q: "تهدف مرحلة التطبيق إلى ........", opts: ["التنفيذ الإستراتيجي", "التصميم الإستراتيجي", "التوجيه الإستراتيجي", "التنظيم الإستراتيجي"], ans: 0, ref: "مرحلة التنفيذ الاستراتيجي" },
+      { n: 21, q: "تقيم الإدارة الإستراتيجية صياغة وتنفيذ الخطة الإستراتيجية الخاصة بكل وحدة عمل.", opts: ["جميع الإجابات غير صحيحة", "الإستراتيجية على مستوى وحدة الأعمال", "الإستراتيجية على مستوى المنظمة", "الإستراتيجية على المستوى الوظيفي"], ans: 1, ref: "مستويات الاستراتيجية" },
+      { n: 22, q: "مرحلة ظهر فيها ما يسمى بإستراتيجية الإدارة.", opts: ["جميع الإجابات غير صحيحة", "التوجه بالتخطيط طويل المدى", "التوجه الإستراتيجي المحدود", "التوجه البيئي"], ans: 1, ref: "تطور الإدارة الاستراتيجية" },
+      { n: 23, q: "مرحلة ركزت على دراسة العوامل البيئية الداخلية والخارجية.", opts: ["جميع الإجابات غير صحيحة", "التوجه الإستراتيجي المتكامل", "التوجه الإستراتيجي المحدود", "التوجه بالتخطيط طويل المدى"], ans: 1, ref: "مراحل التطور الاستراتيجي" },
+      { n: 24, q: "مرحلة نطلق عليها الفترة الساطعة ...................", opts: ["جميع الإجابات غير صحيحة", "التوجه الإستراتيجي المتكامل", "التوجه الإستراتيجي المحدود", "التوجه بالتخطيط طويل المدى"], ans: 2, ref: "مراحل التطور الاستراتيجي" },
+      { n: 25, q: "من فوائد الإدارة الاستراتيجية لمنظمات الأعمال .............", opts: ["امتلاك ميزة تنافسية", "عدم المواجهة", "استغلال التهديدات", "زيادة نقاط الضعف"], ans: 0, ref: "فوائد الإدارة الاستراتيجية" }
+    ];
+
+    const labels = ["أ", "ب", "ج", "د"];
+    let current = 0;
+    const answers = {};
+    let finished = false;
+    let timeLeft = 40 * 60;
+
+    const timerEl = document.getElementById("timer");
+    const interval = setInterval(() => {
+      if (finished) return;
+      timeLeft--;
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      timerEl.textContent = `الوقت: ${m}:${s}`;
+      if (timeLeft <= 0) finishExam();
+    }, 1000);
+
+    function render() {
+      const item = questions[current];
+      document.getElementById("progress").textContent = `السؤال ${current + 1} / ${questions.length}`;
+      document.getElementById("qText").textContent = `[${item.n}] ${item.q}`;
+      const optsBox = document.getElementById("optsBox");
+      optsBox.innerHTML = "";
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.textContent = `(${labels[idx]}) ${opt}`;
+        const locked = answers[current] !== undefined || finished;
+        btn.disabled = locked;
+        if (answers[current] === idx) btn.classList.add("selected");
+        if (finished) {
+          if (idx === item.ans) btn.classList.add("correct");
+          else if (answers[current] === idx) btn.classList.add("wrong");
+        }
+        btn.onclick = () => {
+          answers[current] = idx;
+          render();
+        };
+        optsBox.appendChild(btn);
+      });
+
+      const numsBox = document.getElementById("numsBox");
+      numsBox.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.className = "num-btn" + (answers[idx] !== undefined ? " answered" : "");
+        b.textContent = idx + 1;
+        b.onclick = () => { current = idx; render(); };
+        numsBox.appendChild(b);
+      });
+    }
+
+    function prevQ() { if (current > 0) { current--; render(); } }
+    function nextQ() { if (current < questions.length - 1) { current++; render(); } }
+
+    function finishExam() {
+      finished = true;
+      clearInterval(interval);
+      let score = 0;
+      questions.forEach((q, i) => { if (answers[i] === q.ans) score++; });
+
+      const pct = ((score / questions.length) * 100).toFixed(1);
+      const resBox = document.getElementById("resultBox");
+      resBox.style.display = "block";
+      let html = `<h2>النتيجة: ${score} من ${questions.length} (${pct}%)</h2>`;
+      questions.forEach((q, i) => {
+        const userAns = answers[i];
+        const ok = userAns === q.ans;
+        html += `
+          <div class="review-item">
+            <div><strong>[${q.n}] ${q.q}</strong></div>
+            <div>إجابتك: ${userAns !== undefined ? `(${labels[userAns]}) ${q.opts[userAns]}` : "لم تُجب"} — ${ok ? "✅ صحيحة" : "❌ خاطئة"}</div>
+            <div>الإجابة الصحيحة: <strong>(${labels[q.ans]}) ${q.opts[q.ans]}</strong></div>
+            <div class="ref">المرجع: ${q.ref}</div>
+          </div>
+        `;
+      });
+      resBox.innerHTML = html;
+      render();
+      resBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = "index.html";
+    }
+
+    render();
+  </script>
+</body>
+</html>
