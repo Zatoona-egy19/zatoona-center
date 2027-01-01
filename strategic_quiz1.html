@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كويز إدارة استراتيجية | سنتر زتونة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #062118;
+            --card-bg: #0b3325;
+            --card-border: rgba(212, 175, 55, 0.35);
+            --gold: #d4af37;
+            --gold-light: #f3d267;
+            --text-main: #f8f9fa;
+            --text-muted: #c2d4cc;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --locked: #164f3b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0e402f, var(--bg-dark) 65%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 15px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+        }
+
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-title h1 {
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            font-weight: 900;
+        }
+
+        .brand-title p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .badge-open {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-box strong {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            margin-bottom: 18px;
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+        }
+
+        .q-num {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .q-type {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.06);
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: rgba(6, 33, 24, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--text-main);
+            padding: 14px 16px;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .option-btn.selected {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.22);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 130px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #062118;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+        }
+
+        .btn-danger {
+            background: rgba(231, 76, 60, 0.18);
+            border: 1px solid var(--danger);
+            color: #ff9c91;
+        }
+
+        .nav-grid-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .nav-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+            gap: 8px;
+        }
+
+        .nav-num {
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(6, 33, 24, 0.8);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-num.current {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 2px rgba(243, 210, 103, 0.35);
+        }
+
+        .nav-num.answered {
+            background: var(--success);
+            color: #052014;
+            border-color: var(--success);
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 18px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 6px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 18px auto;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .score-circle strong {
+            font-size: 2rem;
+            color: var(--gold-light);
+            line-height: 1.1;
+        }
+
+        .review-item {
+            background: rgba(6, 33, 24, 0.65);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 12px;
+            text-align: right;
+        }
+
+        .review-item.correct {
+            border-right: 4px solid var(--success);
+        }
+
+        .review-item.wrong {
+            border-right: 4px solid var(--danger);
+        }
+
+        .review-item p {
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-title">
+                <h1>كويز إدارة استراتيجية (20 سؤال)</h1>
+                <p>منصة سنتر زتونة التعليمية — الفرقة الثالثة</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <span class="badge-open">الوقت: مفتوح</span>
+                <a href="index.html" class="back-btn">العودة للمنصة</a>
+            </div>
+        </header>
+
+        <div id="quiz-view">
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <span>إجمالي الأسئلة</span>
+                    <strong id="total-count">20</strong>
+                </div>
+                <div class="stat-box">
+                    <span>تم تأكيدها</span>
+                    <strong id="answered-count" style="color: var(--success);">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>المتبقي</span>
+                    <strong id="remaining-count" style="color: var(--gold-light);">20</strong>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="q-header">
+                    <span class="q-num" id="q-number">السؤال 1 من 20</span>
+                    <span class="q-type" id="q-type">اختيار من متعدد</span>
+                </div>
+                <div class="q-text" id="q-text"></div>
+                <div class="options-list" id="options-container"></div>
+
+                <div class="actions">
+                    <button class="btn btn-gold" id="confirm-btn" onclick="confirmAnswer()">تأكيد الإجابة والانتقال</button>
+                    <button class="btn btn-outline" id="skip-btn" onclick="nextUnanswered()">تخطي للسؤال التالي</button>
+                    <button class="btn btn-danger" onclick="finishQuiz()">إنهاء الكويز</button>
+                </div>
+            </div>
+
+            <div class="nav-grid-card">
+                <span class="nav-title">التنقل بين الأسئلة (الأسئلة المؤكدة باللون الأخضر ومقفولة):</span>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </div>
+
+        <div id="result-view" class="hidden">
+            <div class="result-card">
+                <h2 style="color: var(--gold-light); font-size: 1.6rem;">نتيجة كويز الإدارة الاستراتيجية</h2>
+                <div class="score-circle">
+                    <strong id="final-score">0 / 20</strong>
+                    <span id="final-percent" style="color: var(--text-muted); font-size: 0.9rem;">0%</span>
+                </div>
+                <p id="result-msg" style="font-size: 1.05rem; margin-bottom: 18px;"></p>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn btn-gold" style="max-width:200px;" onclick="location.reload()">إعادة الكويز</button>
+                    <a href="index.html" class="btn btn-outline" style="max-width:200px; text-decoration:none; display:inline-block;">الرجوع للرئيسية</a>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <h3 style="color: var(--gold-light); margin-bottom: 10px;">مراجعة الإجابات النموذجية</h3>
+                <div id="review-container"></div>
+            </div>
+        </div>
+
+        <footer>
+            صُمم بحب لطلاب الفرقة الثالثة — <strong>سنتر زتونة</strong>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "التوجه بالتخطيط طويل المدى يمثل .............. في مراحل تطور مفهوم الإدارة الإستراتيجية.",
+                type: "اختيار من متعدد",
+                options: ["المرحلة الأولى", "المرحلة الثانية", "المرحلة الثالثة", "المرحلة الرابعة", "المرحلة الخامسة"],
+                correct: 1
+            },
+            {
+                q: "من عمليات الإدارة الإستراتيجية:",
+                type: "اختيار من متعدد",
+                options: ["مرحلة التصميم", "مرحلة التطبيق", "مرحلة التنفيذ", "مرحلة التقييم", "جميع الإجابات صحيحة"],
+                correct: 4
+            },
+            {
+                q: "الإدارة الإستراتيجية عملية تحديد شكل العلاقة بين .............. التي تعمل فيها.",
+                type: "اختيار من متعدد",
+                options: ["المدير والبيئة", "البيئة والعاملين", "المنظمة والعاملين", "المنظمة والبيئة", "جميع الإجابات صحيحة"],
+                correct: 3
+            },
+            {
+                q: ".............. تقوى مركز المنظمات في ظل الظروف التنافسية.",
+                type: "اختيار من متعدد",
+                options: ["إدارة المبيعات", "إدارة التخزين", "إدارة التسويق", "إدارة الأفراد", "جميع الإجابات غير صحيحة"],
+                correct: 4
+            },
+            {
+                q: "تخضع الإستراتيجية لعملية التقييم لمعرفة مدى تناسبها مع متغيرات البيئة.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                q: "تتضمن الإدارة الإستراتيجية اتجاه متوسط المدى.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                q: "تسمى مرحلة التصميم في عمليات الإدارة الإستراتيجية ..............",
+                type: "اختيار من متعدد",
+                options: ["بالتنفيذ الإستراتيجي", "بالتصميم الإستراتيجي", "بالتنظيم الإستراتيجي", "بالتوجيه الإستراتيجي", "جميع الإجابات غير صحيحة"],
+                correct: 1
+            },
+            {
+                q: "بدأت تتفتح الرؤية لماهية الإستراتيجية في ..............",
+                type: "اختيار من متعدد",
+                options: ["الفترة المنيرة", "الفترة الأخيرة", "الفترة الخافتة", "الفترة الساطعة", "جميع الإجابات غير صحيحة"],
+                correct: 0
+            },
+            {
+                q: "من عمليات الإدارة الإستراتيجية التخطيط الاستراتيجي.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                q: "تعد المرحلة الثانية في تطور مفهوم الإدارة الإستراتيجية من أعقد المراحل.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                q: "تتضمن الإدارة الإستراتيجية تحديد الاتجاه .............. للمنظمة لتحقيق أهدافها.",
+                type: "اختيار من متعدد",
+                options: ["فترة زمنية بسيطة", "متوسط المدى", "قصير المدى", "طويل المدى", "جميع الإجابات صحيحة"],
+                correct: 3
+            },
+            {
+                q: "الإدارة الإستراتيجية أداة تهتم بالحاضر والمستقبل.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                q: "نطلق على مرحلة التوجه الإستراتيجي المتكامل ..............",
+                type: "اختيار من متعدد",
+                options: ["الفترة الزاهية", "الفترة المنيرة", "الفترة الخافتة", "الفترة المظلمة", "جميع الإجابات غير صحيحة"],
+                correct: 0
+            },
+            {
+                q: "الإدارة الإستراتيجية تحدد شكل العلاقة بين المدير والعاملين.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                q: "يعتبر التوجه البيئي المرحلة الثانية في مفهوم الإدارة الاستراتيجية.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 1
+            },
+            {
+                q: "عملية تتضمن تحديد شكل العلاقة بين المنظمة والبيئة التي تعمل فيها من خلال صياغة الأهداف والإستراتيجيات.",
+                type: "اختيار من متعدد",
+                options: ["الإدارة الإستراتيجية", "التصميم الاستراتيجي", "التخطيط الإستراتيجي", "الأهداف الإستراتيجية", "جميع الإجابات غير صحيحة"],
+                correct: 0
+            },
+            {
+                q: "تعد الإدارة الإستراتيجية ضرورية في المنظمات.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                q: "نطلق على مرحلة الفترة الخافتة تخطيط ..............",
+                type: "اختيار من متعدد",
+                options: ["متوسط المدى", "طويل المدى", "التوجه البيئي", "قصير المدى", "جميع الإجابات صحيحة"],
+                correct: 3
+            },
+            {
+                q: "تقوم الإدارة الإستراتيجية على ثلاث عمليات.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 0
+            },
+            {
+                q: "تعتبر وضوح الرؤية المستقبلية من أهمية الإدارة الإستراتيجية لمنظمات الأعمال.",
+                type: "صح أم خطأ",
+                options: ["صح", "خطأ"],
+                correct: 0
+            }
+        ];
+
+        let currentIndex = 0;
+        let selectedTemp = null;
+        const userAnswers = new Array(questions.length).fill(null);
+
+        function renderNav() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-num';
+                if (idx === currentIndex) btn.classList.add('current');
+                if (userAnswers[idx] !== null) btn.classList.add('answered');
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    if (userAnswers[idx] !== null) return; // مقفول بعد التأكيد
+                    currentIndex = idx;
+                    selectedTemp = null;
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count').textContent = answered;
+            document.getElementById('remaining-count').textContent = questions.length - answered;
+        }
+
+        function renderQuestion() {
+            const item = questions[currentIndex];
+            document.getElementById('q-number').textContent = `السؤال ${currentIndex + 1} من ${questions.length}`;
+            document.getElementById('q-type').textContent = item.type;
+            document.getElementById('q-text').textContent = item.q;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if (selectedTemp === idx) btn.classList.add('selected');
+                btn.innerHTML = `<span>•</span> <span>${opt}</span>`;
+                btn.onclick = () => {
+                    if (userAnswers[currentIndex] !== null) return;
+                    selectedTemp = idx;
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                };
+                container.appendChild(btn);
+            });
+
+            renderNav();
+        }
+
+        function confirmAnswer() {
+            if (selectedTemp === null) {
+                alert('اختر إجابة الأول يا بطل قبل التأكيد!');
+                return;
+            }
+            userAnswers[currentIndex] = selectedTemp;
+            selectedTemp = null;
+
+            const remaining = userAnswers.filter(a => a === null).length;
+            if (remaining === 0) {
+                finishQuiz();
+            } else {
+                nextUnanswered();
+            }
+        }
+
+        function nextUnanswered() {
+            for (let i = 1; i <= questions.length; i++) {
+                const nextIdx = (currentIndex + i) % questions.length;
+                if (userAnswers[nextIdx] === null) {
+                    currentIndex = nextIdx;
+                    selectedTemp = null;
+                    renderQuestion();
+                    return;
+                }
+            }
+            finishQuiz();
+        }
+
+        function finishQuiz() {
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            questions.forEach((item, idx) => {
+                const ans = userAnswers[idx];
+                const isCorrect = ans === item.correct;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+                div.innerHTML = `
+                    <p><strong>${idx + 1}. ${item.q}</strong></p>
+                    <p style="color: ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+                        إجابتك: ${ans !== null ? item.options[ans] : 'لم يتم الإجابة'}
+                    </p>
+                    ${!isCorrect ? `<p style="color: var(--gold-light);">الإجابة الصحيحة: ${item.options[item.correct]}</p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = `${score} / ${questions.length}`;
+            document.getElementById('final-percent').textContent = `${percent}%`;
+
+            let msg = '';
+            if (percent >= 85) msg = 'عاش يا نجم! مستواك ممتاز في الإدارة الاستراتيجية 🔥';
+            else if (percent >= 65) msg = 'شغل عالي! راجع الأسئلة اللي غلطت فيها وهتقفلها بإذن الله 💪';
+            else msg = 'ولا يهمك، ده وقت التدريب.. راجع الإجابات النموذجية وجرب تاني 🌟';
+            document.getElementById('result-msg').textContent = msg;
+
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.remove('hidden');
+        }
+
+        renderQuestion();
+    </script>
+</body>
+</html>
