@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة سنتر زتونة التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091d13;
+      --primary: #0d2b1d;
+      --card: #133a27;
+      --card-hover: #184931;
+      --gold: #d4af37;
+      --gold-bright: #f1c40f;
+      --text: #f4f7f5;
+      --muted: #a9c4b5;
+      --border: rgba(212, 175, 55, 0.28);
+      --success: #2ecc71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #14402b 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .hidden { display: none !important; }
+    #debugBanner {
+      background: #4a1212;
+      border: 1px solid #ff6b6b;
+      color: #ffd6d6;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      display: none;
+      word-break: break-word;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--primary); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; margin-bottom: 20px;
+    }
+    .topbar h1 { font-size: 1.15rem; color: var(--gold-bright); }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #091d13; }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    #loginScreen {
+      max-width: 430px; margin: 36px auto; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px 20px; text-align: center;
+    }
+    #loginScreen h2 { color: var(--gold-bright); margin-bottom: 6px; }
+    #loginScreen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .form-group { text-align: right; margin-bottom: 12px; }
+    .form-group label { display: block; color: var(--gold); font-size: 0.88rem; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 13px; color: var(--text); font-size: 0.95rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; cursor: pointer;
+    }
+    .card:hover { background: var(--card-hover); border-color: var(--gold-bright); }
+    .card h3 { color: var(--gold-bright); font-size: 1.08rem; }
+    .card p { color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
+    .hub-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999;
+      display: none; align-items: center; justify-content: center; padding: 10px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 900px; height: 88vh; background: var(--primary);
+      border: 1px solid var(--gold); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; background: var(--bg-dark); border-bottom: 1px solid var(--border);
+    }
+    .modal-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .q-card h5 { margin-bottom: 8px; font-size: 0.94rem; }
+    .opt { background: var(--bg-dark); border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; font-size: 0.85rem; color: var(--muted); }
+    .opt.ok { border: 1px solid var(--success); color: #69f09c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="debugBanner"></div>
+
+    <header class="topbar hidden" id="topbar">
+      <h1>منصة سنتر زتونة</h1>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="studentLabel" style="color:var(--gold); font-weight:700;"></span>
+        <button class="btn btn-outline btn-sm" id="changeNameBtn" type="button">تغيير الاسم</button>
+      </div>
+    </header>
+
+    <section id="loginScreen">
+      <h2>سنتر زتونة التعليمي</h2>
+      <p>اكتب اسمك مرة واحدة بس وادخل مباشرة</p>
+      <div class="form-group">
+        <label for="studentName">اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="اكتب اسمك هنا" autocomplete="name" />
+      </div>
+      <button class="btn btn-gold" style="width:100%;" id="enterBtn" type="button">دخول للمنصة</button>
+    </section>
+
+    <section id="subjectsView" class="hidden">
+      <div class="grid" id="subjectsGrid"></div>
+    </section>
+
+    <section id="hubView" class="hidden">
+      <div class="hub-head">
+        <h2 id="hubTitle" style="color:var(--gold-bright);"></h2>
+        <button class="btn btn-outline btn-sm" id="backSubjectsBtn" type="button">← المواد</button>
+      </div>
+      <div class="grid" id="hubGrid"></div>
+    </section>
+
+    <section id="rivalsView" class="hidden">
+      <div class="hub-head">
+        <h2 id="rivalsTitle" style="color:var(--gold-bright);"></h2>
+        <button class="btn btn-outline btn-sm" id="backHubBtn" type="button">← العودة للمادة</button>
+      </div>
+      <div class="grid" id="rivalsGrid"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="bankModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h4 id="bankTitle" style="color:var(--gold-bright);"></h4>
+        <button class="btn btn-outline btn-sm" id="closeBankBtn" type="button">إغلاق ✕</button>
+      </div>
+      <div class="modal-body" id="bankBody"></div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("error", function (e) {
+      const b = document.getElementById("debugBanner");
+      if (b) {
+        b.style.display = "block";
+        b.textContent = "خطأ في الصفحة: " + (e.message || "غير معروف") + " (سطر " + (e.lineno || "?") + ")";
+      }
+    });
+
+    (function () {
+      const STORAGE_KEY = "zatoona_student_name";
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+      function safeRemove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+
+      const SUBJECTS = [
+        {
+          id: "strategic",
+          name: "🎯 الإدارة الاستراتيجية",
+          desc: "الامتحان الشامل + المذكرات + أسئلة السناتر المنافسة",
+          examFile: "strategic.html",
+          notesFile: "strategic_notes.pdf",
+          rivals: [
+            { label: "أسئلة تلجرام (1–25)", file: "telegram_strategic_q1_25.html" },
+            { label: "أسئلة دريم كاملة", file: "dream_strategic_complete.html" },
+            { label: "فاينل التلجرام", file: "strategic_telegram_final.html" }
+          ]
+        },
+        { id: "macro", name: "📊 الاقتصاد الكلي", desc: "امتحان شامل + مذكرة", examFile: "macro.html", notesFile: "macro_notes.pdf", rivals: [] },
+        { id: "intermediate", name: "📘 محاسبة متوسطة", desc: "قريباً", examFile: null, notesFile: null, rivals: [] },
+        { id: "international", name: "🌍 محاسبة دولية", desc: "امتحان شامل 60 سؤال", examFile: "international.html", notesFile: null, rivals: [] },
+        { id: "ais", name: "💻 نظم معلومات محاسبية (AIS)", desc: "قريباً", examFile: null, notesFile: null, rivals: [] },
+        {
+          id: "ethics",
+          name: "⚖️ أخلاقيات الأعمال والحوكمة",
+          desc: "امتحان شامل + سناتر منافسة",
+          examFile: "ethics.html",
+          notesFile: null,
+          rivals: [
+            { label: "اسئله الفصل الاول والتاني تلجرام", file: "governance_telegram_ch1_2.html" },
+            { label: "استكمل اسئله الفصل الاول والتاني", file: "governance_telegram_ch1_2_extra.html" },
+            { label: "إكمال أسئلة تليجرام", file: "governance_telegram_extra.html" },
+            { label: "أسئلة المذكرة (دريم)", file: "governance_dream_questions.html" }
+          ]
+        }
+      ];
+
+      let currentSubject = null;
+
+      function showView(id) {
+        ["loginScreen", "subjectsView", "hubView", "rivalsView"].forEach(v => {
+          document.getElementById(v).classList.toggle("hidden", v !== id);
+        });
+      }
+
+      function enterApp(presetName) {
+        const inputEl = document.getElementById("studentName");
+        const name = (presetName || (inputEl ? inputEl.value : "") || "").trim() || "طالب زتونة";
+        safeSet(STORAGE_KEY, name);
+        document.getElementById("studentLabel").textContent = "أهلاً، " + name;
+        document.getElementById("topbar").classList.remove("hidden");
+        renderSubjects();
+        showView("subjectsView");
+      }
+
+      function renderSubjects() {
+        const grid = document.getElementById("subjectsGrid");
+        grid.innerHTML = SUBJECTS.map(s => `
+          <div class="card" data-id="${s.id}">
+            <div><h3>${s.name}</h3><p>${s.desc}</p></div>
+            <span class="btn btn-gold btn-sm">فتح المادة</span>
+          </div>
+        `).join("");
+        grid.querySelectorAll(".card").forEach(el => {
+          el.addEventListener("click", () => openHub(el.dataset.id));
+        });
+      }
+
+      function openHub(id) {
+        const s = SUBJECTS.find(x => x.id === id);
+        if (!s) return;
+        currentSubject = s;
+        document.getElementById("hubTitle").textContent = s.name;
+        const rivalsBtn = s.rivals.length
+          ? `<button class="btn btn-gold btn-sm" id="openRivalsBtn" type="button">فتح قائمة الأسئلة (${s.rivals.length})</button>`
+          : `<span style="color:var(--muted); font-size:0.82rem;">قريباً</span>`;
+
+        document.getElementById("hubGrid").innerHTML = `
+          <div class="card">
+            <div><h3>📝 الامتحان الشامل</h3><p>${s.examFile ? "اختبار تفاعلي" : "قريباً"}</p></div>
+            <div class="actions">${s.examFile ? `<a class="btn btn-gold btn-sm" href="${s.examFile}">دخول</a>` : ""}</div>
+          </div>
+          <div class="card">
+            <div><h3>📚 المذكرة</h3><p>${s.notesFile ? "ملف PDF" : "قريباً"}</p></div>
+            <div class="actions">${s.notesFile ? `<a class="btn btn-outline btn-sm" href="${s.notesFile}" target="_blank">فتح PDF</a>` : ""}</div>
+          </div>
+          <div class="card">
+            <div><h3>🔥 أسئلة السناتر المنافسة</h3><p>${s.rivals.length ? s.rivals.length + " ملفات متاحة" : "قريباً"}</p></div>
+            <div class="actions">${rivalsBtn}</div>
+          </div>
+        `;
+        const btn = document.getElementById("openRivalsBtn");
+        if (btn) btn.addEventListener("click", openRivals);
+        showView("hubView");
+      }
+
+      function openRivals() {
+        if (!currentSubject) return;
+        document.getElementById("rivalsTitle").textContent = "🔥 السناتر المنافسة — " + currentSubject.name;
+        document.getElementById("rivalsGrid").innerHTML = currentSubject.rivals.map(r => `
+          <div class="card">
+            <div><h3>${r.label}</h3><p>مفتوح بدون تايمر</p></div>
+            <div class="actions">
+              <a class="btn btn-gold btn-sm" href="${r.file}">دخول الأسئلة</a>
+            </div>
+          </div>
+        `).join("");
+        showView("rivalsView");
+      }
+
+      document.getElementById("enterBtn").addEventListener("click", () => enterApp());
+      document.getElementById("studentName").addEventListener("keydown", e => {
+        if (e.key === "Enter") enterApp();
+      });
+
+      document.getElementById("changeNameBtn").addEventListener("click", () => {
+        const saved = safeGet(STORAGE_KEY) || "";
+        const inputEl = document.getElementById("studentName");
+        if (inputEl) {
+          inputEl.value = saved;
+          inputEl.focus();
+        }
+        safeRemove(STORAGE_KEY);
+        document.getElementById("topbar").classList.add("hidden");
+        showView("loginScreen");
+      });
+
+      document.getElementById("backSubjectsBtn").addEventListener("click", () => showView("subjectsView"));
+      document.getElementById("backHubBtn").addEventListener("click", () => currentSubject && openHub(currentSubject.id));
+      document.getElementById("closeBankBtn").addEventListener("click", () => document.getElementById("bankModal").classList.remove("open"));
+
+      // دخول تلقائي لو الاسم محفوظ مسبقاً
+      const savedStudentName = safeGet(STORAGE_KEY);
+      if (savedStudentName) {
+        enterApp(savedStudentName);
+      }
+    })();
+  </script>
+</body>
+</html>
